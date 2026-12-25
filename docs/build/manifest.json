@@ -1,0 +1,1101 @@
+{
+  "project": "wattmesh",
+  "spec": "docs/build/specs/2026-12-25-wattmesh-design.md",
+  "subsystems": [
+    "oss-toolkit",
+    "mcp-worker",
+    "agentic-sites",
+    "frontend-data",
+    "conformance-and-deploy"
+  ],
+  "tasks": [
+    {
+      "id": "oss-toolkit:1",
+      "subsystem": "oss-toolkit",
+      "title": "Initialize root ESM workspace, TypeScript checkJs config, and package metadata",
+      "plan": "docs/build/plans/2026-12-25-oss-toolkit.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "package.json",
+          "tsconfig.json",
+          "packages/wwaw-adaptive-arbiter/package.json",
+          "packages/wwaw-adaptive-arbiter/LICENSE"
+        ],
+        "modify": [],
+        "test": [
+          "tests/workspace-config.test.mjs"
+        ]
+      },
+      "provides": [
+        "root package.json (type=module, devDeps: typescript, @types/node, wrangler)",
+        "tsconfig.json (strict checkJs)"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "npm install; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/workspace-config.test.mjs",
+        "expect": "# pass 3"
+      },
+      "commit": "chore(oss-toolkit): initialize root ESM workspace and wwaw-adaptive-arbiter metadata",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "oss-toolkit:2",
+      "subsystem": "oss-toolkit",
+      "title": "Implement `wwaw-morph.js` Spec §7 adaptive UI mode and CRUSE controller",
+      "plan": "docs/build/plans/2026-12-25-oss-toolkit.md",
+      "depends_on": [
+        "oss-toolkit:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "packages/wwaw-adaptive-arbiter/wwaw-morph.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/wwaw-morph.test.mjs"
+        ]
+      },
+      "provides": [
+        "MORPH_MODES",
+        "inferMorphMode(signals) -> MorphDecision",
+        "normalizeCrusePayload(payload) -> NormalizedCrusePayload",
+        "createMorphController(options) -> MorphController"
+      ],
+      "requires": [
+        "root package.json (type=module, devDeps: typescript, @types/node, wrangler)"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/wwaw-morph.test.mjs",
+        "expect": "# pass 6"
+      },
+      "commit": "feat(oss-toolkit): add wwaw-morph adaptive UI mode and CRUSE controller",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "oss-toolkit:3",
+      "subsystem": "oss-toolkit",
+      "title": "Implement `wwaw-sealed-arbiter.js` Pareto clearing engine, `sly_data` auditor, and Web Crypto receipts",
+      "plan": "docs/build/plans/2026-12-25-oss-toolkit.md",
+      "depends_on": [
+        "oss-toolkit:1"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "packages/wwaw-adaptive-arbiter/wwaw-sealed-arbiter.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/wwaw-sealed-arbiter.test.mjs"
+        ]
+      },
+      "provides": [
+        "DIESEL_KG_CO2_PER_KWH",
+        "PRIVATE_FIELD_REGISTRY",
+        "PRIVACY_DISCLOSURE_TEXT",
+        "clearSealedBids(input) -> ParetoClearingResult",
+        "auditBoundary(input) -> BoundaryAuditResult",
+        "canonicalStringify(value) -> string",
+        "sha256Hex(input) -> Promise<string>",
+        "createReceiptKeyPair() -> Promise<ReceiptKeyPair>",
+        "signDispatchReceipt(input) -> Promise<SignedDispatchReceipt>",
+        "verifyDispatchReceipt(receipt) -> Promise<ReceiptVerification>"
+      ],
+      "requires": [
+        "root package.json (type=module, devDeps: typescript, @types/node, wrangler)"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/wwaw-sealed-arbiter.test.mjs",
+        "expect": "# pass 8"
+      },
+      "commit": "feat(oss-toolkit): add wwaw-sealed-arbiter Pareto engine, sly_data auditor, and ECDSA receipts",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "oss-toolkit:4",
+      "subsystem": "oss-toolkit",
+      "title": "Export barrel `index.js`, strict `index.d.ts`, and verify `tsc --noEmit`",
+      "plan": "docs/build/plans/2026-12-25-oss-toolkit.md",
+      "depends_on": [
+        "oss-toolkit:2",
+        "oss-toolkit:3"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "packages/wwaw-adaptive-arbiter/index.js",
+          "packages/wwaw-adaptive-arbiter/index.d.ts"
+        ],
+        "modify": [],
+        "test": [
+          "tests/oss-toolkit-exports.test.mjs"
+        ]
+      },
+      "provides": [
+        "packages/wwaw-adaptive-arbiter/index.js",
+        "packages/wwaw-adaptive-arbiter/index.d.ts"
+      ],
+      "requires": [
+        "MORPH_MODES",
+        "inferMorphMode(signals) -> MorphDecision",
+        "normalizeCrusePayload(payload) -> NormalizedCrusePayload",
+        "createMorphController(options) -> MorphController",
+        "DIESEL_KG_CO2_PER_KWH",
+        "PRIVATE_FIELD_REGISTRY",
+        "PRIVACY_DISCLOSURE_TEXT",
+        "clearSealedBids(input) -> ParetoClearingResult",
+        "auditBoundary(input) -> BoundaryAuditResult",
+        "canonicalStringify(value) -> string",
+        "sha256Hex(input) -> Promise<string>",
+        "createReceiptKeyPair() -> Promise<ReceiptKeyPair>",
+        "signDispatchReceipt(input) -> Promise<SignedDispatchReceipt>",
+        "verifyDispatchReceipt(receipt) -> Promise<ReceiptVerification>"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/oss-toolkit-exports.test.mjs",
+        "expect": "# pass 3"
+      },
+      "commit": "feat(oss-toolkit): add barrel exports and strict TypeScript declarations",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "oss-toolkit:5",
+      "subsystem": "oss-toolkit",
+      "title": "Author `packages/wwaw-adaptive-arbiter/README.md` (`R8-minimal v1`)",
+      "plan": "docs/build/plans/2026-12-25-oss-toolkit.md",
+      "depends_on": [
+        "oss-toolkit:4"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "packages/wwaw-adaptive-arbiter/README.md"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "packages/wwaw-adaptive-arbiter/README.md"
+      ],
+      "requires": [
+        "packages/wwaw-adaptive-arbiter/index.js"
+      ],
+      "gate": {
+        "run": "$want = @('# wwaw-adaptive-arbiter','## Demo','## What it does','## Quickstart','## Built at Open Agentic Web Challenge','## How it works','## License'); $stamp = '<!-- readme-schema: R8-minimal v1 -->'; $lines = Get-Content packages/wwaw-adaptive-arbiter/README.md -Encoding UTF8; $fence = ([char]96).ToString() * 3; $inFence = $false; $got = foreach ($l in $lines) { if ($l.StartsWith($fence)) { $inFence = -not $inFence } elseif (-not $inFence -and $l -cmatch '^#{1,2} ') { $l } }; $ok = ($got.Count -eq $want.Count); if ($ok) { for ($i = 0; $i -lt $want.Count; $i++) { if ($got[$i] -cne $want[$i]) { $ok = $false } } }; if ($ok -and ($lines[0] -ceq $stamp)) { 'PASS' } else { 'FAIL' }",
+        "expect": "PASS"
+      },
+      "commit": "docs(oss-toolkit): add R8-minimal v1 README for wwaw-adaptive-arbiter",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "mcp-worker:1",
+      "subsystem": "mcp-worker",
+      "title": "Implement stateless CORS JSON-RPC 2.0 MCP handler (`mcp-handler.js`)",
+      "plan": "docs/build/plans/2026-12-25-mcp-worker.md",
+      "depends_on": [
+        "oss-toolkit:3",
+        "oss-toolkit:4"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "workers/mcp/src/mcp-handler.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/mcp-handler.test.mjs"
+        ]
+      },
+      "provides": [
+        "MCP_TOOL_DEFINITIONS",
+        "estimateDieselOffset(params) -> DieselOffsetResult",
+        "handleMcpRequest(request) -> Promise<Response>"
+      ],
+      "requires": [
+        "packages/wwaw-adaptive-arbiter/index.js",
+        "DIESEL_KG_CO2_PER_KWH",
+        "clearSealedBids(input) -> ParetoClearingResult",
+        "createReceiptKeyPair() -> Promise<ReceiptKeyPair>",
+        "signDispatchReceipt(input) -> Promise<SignedDispatchReceipt>",
+        "verifyDispatchReceipt(receipt) -> Promise<ReceiptVerification>"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/mcp-handler.test.mjs",
+        "expect": "# pass 8"
+      },
+      "commit": "feat(mcp-worker): implement stateless CORS JSON-RPC 2.0 MCP handler",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "mcp-worker:2",
+      "subsystem": "mcp-worker",
+      "title": "Add Cloudflare Worker entrypoint (`worker.js`) and `wrangler.toml`",
+      "plan": "docs/build/plans/2026-12-25-mcp-worker.md",
+      "depends_on": [
+        "mcp-worker:1"
+      ],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          "workers/mcp/src/worker.js",
+          "workers/mcp/wrangler.toml"
+        ],
+        "modify": [],
+        "test": [
+          "tests/mcp-worker-entry.test.mjs"
+        ]
+      },
+      "provides": [
+        "workers/mcp/src/worker.js",
+        "workers/mcp/wrangler.toml"
+      ],
+      "requires": [
+        "handleMcpRequest(request) -> Promise<Response>"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/mcp-worker-entry.test.mjs",
+        "expect": "# pass 3"
+      },
+      "commit": "feat(mcp-worker): add Cloudflare Worker entry and wrangler configuration",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agentic-sites:1",
+      "subsystem": "agentic-sites",
+      "title": "Create configurable `config/origins.json` and `shared/open-meteo.js` live telemetry client",
+      "plan": "docs/build/plans/2026-12-25-agentic-sites.md",
+      "depends_on": [
+        "oss-toolkit:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "config/origins.json",
+          "shared/open-meteo.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/open-meteo.test.mjs"
+        ]
+      },
+      "provides": [
+        "config/origins.json",
+        "CITY_PRESETS",
+        "OFFLINE_WEATHER_FIXTURES",
+        "buildHourlyGridSeries(weather, cityId) -> HourlyGridPoint[]",
+        "fetchCityTelemetry(cityId, options) -> Promise<TelemetrySnapshot>"
+      ],
+      "requires": [
+        "root package.json (type=module, devDeps: typescript, @types/node, wrangler)"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/open-meteo.test.mjs",
+        "expect": "# pass 5"
+      },
+      "commit": "feat(agentic-sites): add configurable origins registry and Open-Meteo telemetry module",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agentic-sites:2",
+      "subsystem": "agentic-sites",
+      "title": "Vendor Cognizant WWAW 0.3 browser runtime (pinned commit `2775370b`)",
+      "plan": "docs/build/plans/2026-12-25-agentic-sites.md",
+      "depends_on": [
+        "oss-toolkit:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "scripts/fetch-cognizant-runtime.mjs",
+          "vendor/wwaw-runtime/LICENSE.txt",
+          "vendor/wwaw-runtime/README.md",
+          "vendor/wwaw-runtime/action-bridge.js",
+          "vendor/wwaw-runtime/action-transport.js",
+          "vendor/wwaw-runtime/actions.js",
+          "vendor/wwaw-runtime/byok.js",
+          "vendor/wwaw-runtime/cruse-render.js",
+          "vendor/wwaw-runtime/cruse.js",
+          "vendor/wwaw-runtime/discovered-actions.js",
+          "vendor/wwaw-runtime/engine.js",
+          "vendor/wwaw-runtime/enter-key.js",
+          "vendor/wwaw-runtime/execution-stream.js",
+          "vendor/wwaw-runtime/form-actions.js",
+          "vendor/wwaw-runtime/hocon.js",
+          "vendor/wwaw-runtime/in-use-line.js",
+          "vendor/wwaw-runtime/index.js",
+          "vendor/wwaw-runtime/kernel.js",
+          "vendor/wwaw-runtime/langchain-runner.mjs",
+          "vendor/wwaw-runtime/llm.js",
+          "vendor/wwaw-runtime/mcp.js",
+          "vendor/wwaw-runtime/model.js",
+          "vendor/wwaw-runtime/openrouter-connect.js",
+          "vendor/wwaw-runtime/otari-connect.js",
+          "vendor/wwaw-runtime/provider-error.js",
+          "vendor/wwaw-runtime/provider-http-error.js",
+          "vendor/wwaw-runtime/remote.js",
+          "vendor/wwaw-runtime/runner.js",
+          "vendor/wwaw-runtime/sandbox-worker.js",
+          "vendor/wwaw-runtime/sandbox.js",
+          "vendor/wwaw-runtime/trace.js",
+          "vendor/wwaw-runtime/trusted-types.js",
+          "vendor/wwaw-runtime/turn-control.js",
+          "vendor/wwaw-runtime/turn-status.js",
+          "vendor/wwaw-runtime/ui.js",
+          "vendor/wwaw-runtime/web-crypto.js",
+          "vendor/wwaw-runtime/generated/agent-runner.bundle.js",
+          "vendor/wwaw-runtime/generated/graph.gen.mjs",
+          "vendor/wwaw-runtime/generated/sly_data.gen.mjs",
+          "vendor/wwaw-runtime/generated/validation.gen.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/vendor-runtime.test.mjs"
+        ]
+      },
+      "provides": [
+        "vendor/wwaw-runtime (39 pinned files)"
+      ],
+      "requires": [
+        "root package.json (type=module, devDeps: typescript, @types/node, wrangler)"
+      ],
+      "gate": {
+        "run": "node scripts/fetch-cognizant-runtime.mjs; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/vendor-runtime.test.mjs",
+        "expect": "# pass 3"
+      },
+      "commit": "chore(agentic-sites): vendor pinned Cognizant WWAW 0.3 browser runtime",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agentic-sites:3",
+      "subsystem": "agentic-sites",
+      "title": "Author Origin 2 (`solar-coop` — `suncrest_solar_coop`) WWAW 0.3 peer site, actions, and bridge",
+      "plan": "docs/build/plans/2026-12-25-agentic-sites.md",
+      "depends_on": [
+        "oss-toolkit:4",
+        "agentic-sites:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "sites/solar-coop/agent-manifest.template.json",
+          "sites/solar-coop/suncrest_solar_coop.network.template.json",
+          "sites/solar-coop/links.template.json",
+          "sites/solar-coop/agent-card.template.json",
+          "sites/solar-coop/site-actions.js",
+          "sites/solar-coop/bridge/action-bridge.html",
+          "sites/solar-coop/bridge/agent-manifest.json",
+          "sites/solar-coop/bridge/bridge-actions.js",
+          "sites/solar-coop/_headers",
+          "sites/solar-coop/index.html"
+        ],
+        "modify": [],
+        "test": [
+          "tests/solar-coop-site.test.mjs"
+        ]
+      },
+      "provides": [
+        "sites/solar-coop (network: suncrest_solar_coop, action: get_solar_supply_offer)"
+      ],
+      "requires": [
+        "fetchCityTelemetry(cityId, options) -> Promise<TelemetrySnapshot>",
+        "sha256Hex(input) -> Promise<string>",
+        "auditBoundary(input) -> BoundaryAuditResult"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/solar-coop-site.test.mjs",
+        "expect": "# pass 5"
+      },
+      "commit": "feat(agentic-sites): add Suncrest Solar Co-op WWAW 0.3 peer origin",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agentic-sites:4",
+      "subsystem": "agentic-sites",
+      "title": "Author Origin 3 (`ev-fleet` — `metro_ev_fleet`) WWAW 0.3 peer site, actions, and bridge",
+      "plan": "docs/build/plans/2026-12-25-agentic-sites.md",
+      "depends_on": [
+        "oss-toolkit:4",
+        "agentic-sites:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "sites/ev-fleet/agent-manifest.template.json",
+          "sites/ev-fleet/metro_ev_fleet.network.template.json",
+          "sites/ev-fleet/links.template.json",
+          "sites/ev-fleet/agent-card.template.json",
+          "sites/ev-fleet/site-actions.js",
+          "sites/ev-fleet/bridge/action-bridge.html",
+          "sites/ev-fleet/bridge/agent-manifest.json",
+          "sites/ev-fleet/bridge/bridge-actions.js",
+          "sites/ev-fleet/_headers",
+          "sites/ev-fleet/index.html"
+        ],
+        "modify": [],
+        "test": [
+          "tests/ev-fleet-site.test.mjs"
+        ]
+      },
+      "provides": [
+        "sites/ev-fleet (network: metro_ev_fleet, action: get_v2g_discharge_offer)"
+      ],
+      "requires": [
+        "sha256Hex(input) -> Promise<string>",
+        "auditBoundary(input) -> BoundaryAuditResult"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/ev-fleet-site.test.mjs",
+        "expect": "# pass 5"
+      },
+      "commit": "feat(agentic-sites): add Metro EV Fleet Depot WWAW 0.3 peer origin",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agentic-sites:5",
+      "subsystem": "agentic-sites",
+      "title": "Author Origin 4 (`arbiter` — `cleargrid_arbiter`) WWAW 0.3 peer site with CORS MCP + deterministic fallback",
+      "plan": "docs/build/plans/2026-12-25-agentic-sites.md",
+      "depends_on": [
+        "oss-toolkit:4",
+        "mcp-worker:2",
+        "agentic-sites:1"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "sites/arbiter/agent-manifest.template.json",
+          "sites/arbiter/cleargrid_arbiter.network.template.json",
+          "sites/arbiter/links.template.json",
+          "sites/arbiter/agent-card.template.json",
+          "sites/arbiter/site-actions.js",
+          "sites/arbiter/bridge/action-bridge.html",
+          "sites/arbiter/bridge/agent-manifest.json",
+          "sites/arbiter/bridge/bridge-actions.js",
+          "sites/arbiter/_headers",
+          "sites/arbiter/index.html"
+        ],
+        "modify": [],
+        "test": [
+          "tests/arbiter-site.test.mjs"
+        ]
+      },
+      "provides": [
+        "sites/arbiter (network: cleargrid_arbiter, action: evaluate_sealed_clearing)"
+      ],
+      "requires": [
+        "clearSealedBids(input) -> ParetoClearingResult",
+        "sha256Hex(input) -> Promise<string>",
+        "canonicalStringify(value) -> string",
+        "auditBoundary(input) -> BoundaryAuditResult",
+        "MCP_TOOL_DEFINITIONS"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/arbiter-site.test.mjs",
+        "expect": "# pass 5"
+      },
+      "commit": "feat(agentic-sites): add ClearGrid Arbiter peer origin with MCP binding",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agentic-sites:6",
+      "subsystem": "agentic-sites",
+      "title": "Author Origin 1 (`dispatch` — `wattmesh_dispatch`) 4-agent WWAW 0.3 primary site, actions, and bridge",
+      "plan": "docs/build/plans/2026-12-25-agentic-sites.md",
+      "depends_on": [
+        "oss-toolkit:4",
+        "agentic-sites:1",
+        "agentic-sites:3",
+        "agentic-sites:4",
+        "agentic-sites:5"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "sites/dispatch/agent-manifest.template.json",
+          "sites/dispatch/wattmesh_dispatch.network.template.json",
+          "sites/dispatch/links.template.json",
+          "sites/dispatch/agent-card.template.json",
+          "sites/dispatch/site-actions.js",
+          "sites/dispatch/bridge/action-bridge.html",
+          "sites/dispatch/bridge/agent-manifest.json",
+          "sites/dispatch/bridge/bridge-actions.js",
+          "sites/dispatch/_headers",
+          "sites/dispatch/index.html",
+          "sites/dispatch/console.html"
+        ],
+        "modify": [],
+        "test": [
+          "tests/dispatch-site.test.mjs"
+        ]
+      },
+      "provides": [
+        "sites/dispatch (network: wattmesh_dispatch, actions: get_grid_state|fetch_live_forecast|set_grid_focus|run_pareto_preview|commit_dispatch_settlement)",
+        "setDispatchActionBridge(bridge) -> void"
+      ],
+      "requires": [
+        "fetchCityTelemetry(cityId, options) -> Promise<TelemetrySnapshot>",
+        "clearSealedBids(input) -> ParetoClearingResult",
+        "auditBoundary(input) -> BoundaryAuditResult",
+        "createReceiptKeyPair() -> Promise<ReceiptKeyPair>",
+        "signDispatchReceipt(input) -> Promise<SignedDispatchReceipt>",
+        "verifyDispatchReceipt(receipt) -> Promise<ReceiptVerification>",
+        "PRIVACY_DISCLOSURE_TEXT"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/dispatch-site.test.mjs",
+        "expect": "# pass 6"
+      },
+      "commit": "feat(agentic-sites): add WattMesh Dispatch primary 4-agent WWAW 0.3 origin",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "agentic-sites:7",
+      "subsystem": "agentic-sites",
+      "title": "Build `scripts/assemble-sites.mjs` deterministic 4-origin assembler with URL injection and `tokens.css` fallback",
+      "plan": "docs/build/plans/2026-12-25-agentic-sites.md",
+      "depends_on": [
+        "agentic-sites:2",
+        "agentic-sites:3",
+        "agentic-sites:4",
+        "agentic-sites:5",
+        "agentic-sites:6"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "scripts/assemble-sites.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/assemble-sites.test.mjs"
+        ]
+      },
+      "provides": [
+        "resolveOrigins(mode, env) -> ResolvedOrigins",
+        "assembleSites(options) -> Promise<AssemblySummary>"
+      ],
+      "requires": [
+        "config/origins.json",
+        "vendor/wwaw-runtime (39 pinned files)",
+        "sites/solar-coop (network: suncrest_solar_coop, action: get_solar_supply_offer)",
+        "sites/ev-fleet (network: metro_ev_fleet, action: get_v2g_discharge_offer)",
+        "sites/arbiter (network: cleargrid_arbiter, action: evaluate_sealed_clearing)",
+        "sites/dispatch (network: wattmesh_dispatch, actions: get_grid_state|fetch_live_forecast|set_grid_focus|run_pareto_preview|commit_dispatch_settlement)"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/assemble-sites.test.mjs",
+        "expect": "# pass 7"
+      },
+      "commit": "feat(agentic-sites): add deterministic 4-origin assembler with configurable URLs and tokens.css fallback",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:1",
+      "subsystem": "frontend-data",
+      "title": "Implement `sites/dispatch/data/grid-store.js` reactive state store and keyless Pareto preview",
+      "plan": "docs/build/plans/2026-12-25-frontend-data.md",
+      "depends_on": [
+        "oss-toolkit:4",
+        "agentic-sites:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "sites/dispatch/data/grid-store.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/grid-store.test.mjs"
+        ]
+      },
+      "provides": [
+        "createGridStore(options) -> GridStore",
+        "buildDefaultPeerOffers(snapshot, peakHour) -> PeerOfferEnvelope[]"
+      ],
+      "requires": [
+        "CITY_PRESETS",
+        "fetchCityTelemetry(cityId, options) -> Promise<TelemetrySnapshot>",
+        "clearSealedBids(input) -> ParetoClearingResult",
+        "auditBoundary(input) -> BoundaryAuditResult",
+        "PRIVACY_DISCLOSURE_TEXT"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/grid-store.test.mjs",
+        "expect": "# pass 6"
+      },
+      "commit": "feat(frontend-data): add reactive microgrid store and keyless Pareto preview",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:2",
+      "subsystem": "frontend-data",
+      "title": "Implement `sites/dispatch/data/morph-bridge.js` wiring grid store and CRUSE payloads to `wwaw-morph.js`",
+      "plan": "docs/build/plans/2026-12-25-frontend-data.md",
+      "depends_on": [
+        "oss-toolkit:4",
+        "frontend-data:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "sites/dispatch/data/morph-bridge.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/morph-bridge.test.mjs"
+        ]
+      },
+      "provides": [
+        "createMorphBridge(gridStore) -> MorphBridge"
+      ],
+      "requires": [
+        "MORPH_MODES",
+        "createMorphController(options) -> MorphController",
+        "createGridStore(options) -> GridStore"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/morph-bridge.test.mjs",
+        "expect": "# pass 4"
+      },
+      "commit": "feat(frontend-data): wire grid store signals and CRUSE payloads to wwaw-morph",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-data:3",
+      "subsystem": "frontend-data",
+      "title": "Implement `sites/dispatch/data/runtime-bridge.js` and public facade `sites/dispatch/data/index.js`",
+      "plan": "docs/build/plans/2026-12-25-frontend-data.md",
+      "depends_on": [
+        "oss-toolkit:4",
+        "agentic-sites:2",
+        "agentic-sites:6",
+        "frontend-data:1",
+        "frontend-data:2"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "sites/dispatch/data/runtime-bridge.js",
+          "sites/dispatch/data/index.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/frontend-data-controller.test.mjs"
+        ]
+      },
+      "provides": [
+        "createWattMeshController(options) -> WattMeshController",
+        "PRIVACY_DISCLOSURE_TEXT",
+        "CITY_PRESETS",
+        "MORPH_MODES"
+      ],
+      "requires": [
+        "vendor/wwaw-runtime (39 pinned files)",
+        "createGridStore(options) -> GridStore",
+        "createMorphBridge(gridStore) -> MorphBridge",
+        "setDispatchActionBridge(bridge) -> void",
+        "createReceiptKeyPair() -> Promise<ReceiptKeyPair>",
+        "signDispatchReceipt(input) -> Promise<SignedDispatchReceipt>",
+        "verifyDispatchReceipt(receipt) -> Promise<ReceiptVerification>",
+        "auditBoundary(input) -> BoundaryAuditResult",
+        "PRIVACY_DISCLOSURE_TEXT",
+        "CITY_PRESETS",
+        "MORPH_MODES"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/frontend-data-controller.test.mjs",
+        "expect": "# pass 7"
+      },
+      "commit": "feat(frontend-data): add WWAW runtime bridge and public WattMesh controller facade",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:1",
+      "subsystem": "conformance-and-deploy",
+      "title": "Build local 4-origin and local `/mcp` HTTP mesh server (`scripts/serve-mesh.mjs`)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "agentic-sites:7",
+        "mcp-worker:2",
+        "frontend-data:3"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "scripts/serve-mesh.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/serve-mesh.test.mjs"
+        ]
+      },
+      "provides": [
+        "startLocalMesh(options) -> Promise<LocalMeshHandle>"
+      ],
+      "requires": [
+        "assembleSites(options) -> Promise<AssemblySummary>",
+        "resolveOrigins(mode, env) -> ResolvedOrigins",
+        "handleMcpRequest(request) -> Promise<Response>"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/serve-mesh.test.mjs",
+        "expect": "# pass 4"
+      },
+      "commit": "feat(conformance): add local 4-origin and MCP HTTP mesh server",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:2",
+      "subsystem": "conformance-and-deploy",
+      "title": "Build `scripts/run-conformance.mjs` (Cognizant `check_site.mjs` fetcher + Windows compatibility probe)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:1",
+        "agentic-sites:2",
+        "agentic-sites:7"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "scripts/run-conformance.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/run-conformance.test.mjs"
+        ]
+      },
+      "provides": [
+        "ensureConformanceSuite(cacheRoot) -> Promise<string>",
+        "runSiteConformance(options) -> Promise<ConformanceRunResult>"
+      ],
+      "requires": [
+        "startLocalMesh(options) -> Promise<LocalMeshHandle>",
+        "vendor/wwaw-runtime (39 pinned files)",
+        "resolveOrigins(mode, env) -> ResolvedOrigins"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/run-conformance.test.mjs",
+        "expect": "# pass 3"
+      },
+      "commit": "feat(conformance): add pinned Cognizant check_site runner and Windows probe",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:3",
+      "subsystem": "conformance-and-deploy",
+      "title": "Add Ubuntu Node 22 + Chromium GitHub Actions Stage-1 conformance workflow fallback",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:2"
+      ],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [
+          ".github/workflows/conformance.yml"
+        ],
+        "modify": [],
+        "test": [
+          "tests/conformance-workflow.test.mjs"
+        ]
+      },
+      "provides": [
+        ".github/workflows/conformance.yml"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "node --test --test-reporter=tap tests/conformance-workflow.test.mjs",
+        "expect": "# pass 3"
+      },
+      "commit": "ci(conformance): add Ubuntu Node 22 Chromium Stage-1 conformance workflow",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:4",
+      "subsystem": "conformance-and-deploy",
+      "title": "Author root `README.md` (`R1-web-app v1` locked schema with `TBD-post-build:` markers)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "oss-toolkit:5",
+        "mcp-worker:2",
+        "agentic-sites:7",
+        "frontend-data:3",
+        "conformance-and-deploy:2"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": [
+          "README.md"
+        ],
+        "test": []
+      },
+      "provides": [
+        "README.md (R1-web-app v1)"
+      ],
+      "requires": [
+        "packages/wwaw-adaptive-arbiter/README.md",
+        "createWattMeshController(options) -> WattMeshController",
+        "PRIVACY_DISCLOSURE_TEXT"
+      ],
+      "gate": {
+        "run": "$want = @('# WattMesh','## Demo','## What it does','## Quickstart','## Built at Open Agentic Web Challenge','## How it works','## Tech stack','## Run locally','## Roadmap','## License'); $stamp = '<!-- readme-schema: R1-web-app v1 -->'; $lines = Get-Content README.md -Encoding UTF8; $fence = ([char]96).ToString() * 3; $inFence = $false; $got = foreach ($l in $lines) { if ($l.StartsWith($fence)) { $inFence = -not $inFence } elseif (-not $inFence -and $l -cmatch '^#{1,2} ') { $l } }; $ok = ($got.Count -eq $want.Count); if ($ok) { for ($i = 0; $i -lt $want.Count; $i++) { if ($got[$i] -cne $want[$i]) { $ok = $false } } }; if ($ok -and ($lines[0] -ceq $stamp)) { 'PASS' } else { 'FAIL' }",
+        "expect": "PASS"
+      },
+      "commit": "docs: author schema-locked R1-web-app v1 root README",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:5",
+      "subsystem": "conformance-and-deploy",
+      "title": "Verify all 4 local origins against Cognizant `conformance/check_site.mjs`",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:2",
+        "conformance-and-deploy:3",
+        "conformance-and-deploy:4"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": [
+          "tests/mesh-conformance-e2e.test.mjs"
+        ]
+      },
+      "provides": [
+        "local 4-origin Stage-1 conformance verification"
+      ],
+      "requires": [
+        "startLocalMesh(options) -> Promise<LocalMeshHandle>",
+        "runSiteConformance(options) -> Promise<ConformanceRunResult>"
+      ],
+      "gate": {
+        "run": "node --test --test-reporter=tap tests/mesh-conformance-e2e.test.mjs",
+        "expect": "# pass 4"
+      },
+      "commit": "test(conformance): verify 4-origin local mesh against Cognizant check_site suite",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:6",
+      "subsystem": "conformance-and-deploy",
+      "title": "Deploy stateless `/mcp` Cloudflare Worker (`human_gate: true`)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:5"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [
+          "config/origins.json"
+        ],
+        "test": []
+      },
+      "provides": [
+        "live WATTMESH_MCP_URL (/mcp Worker deployed)"
+      ],
+      "requires": [
+        "workers/mcp/wrangler.toml",
+        "local 4-origin Stage-1 conformance verification"
+      ],
+      "gate": {
+        "run": "node -e \"const fs=require('node:fs'); const o=JSON.parse(fs.readFileSync('config/origins.json','utf8')).production; fetch(o.mcp.replace(/\\/mcp$/,'/health')).then(async r=>{const j=await r.json(); if(!r.ok||r.headers.get('access-control-allow-origin')!=='*'||!j.ok)process.exit(1); console.log('MCP_LIVE_OK');})\"",
+        "expect": "MCP_LIVE_OK"
+      },
+      "commit": "chore(deploy): record live ClearGrid MCP Worker URL in config/origins.json",
+      "human_gate": true,
+      "gate_profile": "deploy",
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:7",
+      "subsystem": "conformance-and-deploy",
+      "title": "Deploy 4 Cloudflare Pages origins and reconcile `config/origins.json` (`human_gate: true`)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:6"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [
+          "config/origins.json"
+        ],
+        "test": []
+      },
+      "provides": [
+        "live 4-origin Cloudflare Pages URLs"
+      ],
+      "requires": [
+        "live WATTMESH_MCP_URL (/mcp Worker deployed)",
+        "assembleSites(options) -> Promise<AssemblySummary>"
+      ],
+      "gate": {
+        "run": "node -e \"const fs=require('node:fs'); const o=JSON.parse(fs.readFileSync('config/origins.json','utf8')).production; Promise.all(['dispatch','solarCoop','evFleet','arbiter'].map(k=>fetch(o[k]+'/agent-manifest.json').then(r=>{if(!r.ok||r.headers.get('access-control-allow-origin')!=='*')throw new Error(k);}))).then(()=>console.log('PAGES_4_ORIGINS_OK'))\"",
+        "expect": "PAGES_4_ORIGINS_OK"
+      },
+      "commit": "chore(deploy): record live 4-origin Cloudflare Pages URLs in config/origins.json",
+      "human_gate": true,
+      "gate_profile": "deploy",
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:8",
+      "subsystem": "conformance-and-deploy",
+      "title": "Run live Stage-1 `conformance/check_site.mjs` with real BYOK/Otari key across all 4 HTTPS origins (`human_gate: true`)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:7"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "docs/gates/stage1-conformance-report.json"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "docs/gates/stage1-conformance-report.json (28/28 PASS)"
+      ],
+      "requires": [
+        "live 4-origin Cloudflare Pages URLs",
+        "runSiteConformance(options) -> Promise<ConformanceRunResult>"
+      ],
+      "gate": {
+        "run": "node -e \"const fs=require('node:fs'); const r=JSON.parse(fs.readFileSync('docs/gates/stage1-conformance-report.json','utf8')); if(!r.allPassed)process.exit(1); console.log('STAGE1_28_PASS')\"",
+        "expect": "STAGE1_28_PASS"
+      },
+      "commit": "docs(gates): record verified Stage-1 live conformance report",
+      "human_gate": true,
+      "gate_profile": "secret",
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:9",
+      "subsystem": "conformance-and-deploy",
+      "title": "Flip `Dotman-Bei/wattmesh` repository visibility to public (`human_gate: true`)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:8"
+      ],
+      "effort": "medium",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "public Dotman-Bei/wattmesh repository"
+      ],
+      "requires": [
+        "docs/gates/stage1-conformance-report.json (28/28 PASS)"
+      ],
+      "gate": {
+        "run": "gh repo view Dotman-Bei/wattmesh --json visibility --jq .visibility",
+        "expect": "PUBLIC"
+      },
+      "commit": "chore(gates): verify Dotman-Bei/wattmesh public visibility",
+      "human_gate": true,
+      "gate_profile": "account",
+      "allow_empty": true,
+      "status": "pending"
+    },
+    {
+      "id": "conformance-and-deploy:10",
+      "subsystem": "conformance-and-deploy",
+      "title": "Finalize `docs/gates/submission-draft.md`, resolve README `TBD-post-build:` markers, and submit Devpost entry (`human_gate: true`)",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "conformance-and-deploy:9"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [
+          "docs/gates/submission-draft.md",
+          "README.md"
+        ],
+        "test": []
+      },
+      "provides": [
+        "submitted Devpost entry and finalized README"
+      ],
+      "requires": [
+        "public Dotman-Bei/wattmesh repository",
+        "README.md (R1-web-app v1)"
+      ],
+      "gate": {
+        "run": "node -e \"const fs=require('node:fs'); const d=fs.readFileSync('docs/gates/submission-draft.md','utf8'); const r=fs.readFileSync('README.md','utf8'); if(/TBD-post-build:/i.test(d)||/TBD-post-build:/i.test(r))process.exit(1); console.log('SUBMISSION_READY')\"",
+        "expect": "SUBMISSION_READY"
+      },
+      "commit": "docs(gates): finalize Devpost submission draft and post-build README links",
+      "human_gate": true,
+      "gate_profile": "submission",
+      "allow_empty": false,
+      "status": "pending"
+    }
+  ]
+}
