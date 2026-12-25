@@ -6,6 +6,7 @@
     "mcp-worker",
     "agentic-sites",
     "frontend-data",
+    "frontend-ui",
     "conformance-and-deploy"
   ],
   "tasks": [
@@ -903,7 +904,8 @@
       "depends_on": [
         "conformance-and-deploy:2",
         "conformance-and-deploy:3",
-        "conformance-and-deploy:4"
+        "conformance-and-deploy:4",
+        "frontend-ui:6"
       ],
       "effort": "high",
       "files": {
@@ -1094,6 +1096,252 @@
       "commit": "docs(gates): finalize Devpost submission draft and post-build README links",
       "human_gate": true,
       "gate_profile": "submission",
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:1",
+      "subsystem": "frontend-ui",
+      "title": "Author shared Spade design tokens (`sites/shared/tokens.css`) and WWAW theme (`sites/shared/theme.json`)",
+      "plan": "docs/build/plans/2026-12-25-frontend-ui.md",
+      "depends_on": [
+        "agentic-sites:7"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "sites/shared/tokens.css",
+          "sites/shared/theme.json"
+        ],
+        "modify": [],
+        "test": [
+          "tests/frontend-tokens.test.mjs"
+        ]
+      },
+      "provides": [
+        "sites/shared/tokens.css",
+        "sites/shared/theme.json"
+      ],
+      "requires": [
+        "assembleSites(options) -> Promise<AssemblySummary>"
+      ],
+      "gate": {
+        "run": "node --test --test-reporter=tap tests/frontend-tokens.test.mjs",
+        "expect": "# pass 3"
+      },
+      "commit": "feat(frontend-ui): add shared Spade design tokens and WWAW theme config",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:2",
+      "subsystem": "frontend-ui",
+      "title": "Implement accessible browser modals (`sites/dispatch/ui/modals.js`) and Trusted-Types-safe SVG charts (`sites/dispatch/ui/charts.js`)",
+      "plan": "docs/build/plans/2026-12-25-frontend-ui.md",
+      "depends_on": [
+        "frontend-ui:1",
+        "frontend-data:3"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "sites/dispatch/ui/modals.js",
+          "sites/dispatch/ui/charts.js"
+        ],
+        "modify": [],
+        "test": [
+          "tests/frontend-ui-primitives.test.mjs"
+        ]
+      },
+      "provides": [
+        "createConfirmationModal(doc) -> ActionConfirmHandler",
+        "createConsentModal(doc) -> ConsentModalHandler",
+        "renderHourlyFeederSvg(doc, hourly, selectedHour, onSelectHour) -> SVGElement",
+        "renderParetoFrontierSvg(doc, frontier, selectedId, onSelectPoint) -> SVGElement"
+      ],
+      "requires": [
+        "sites/shared/tokens.css",
+        "createWattMeshController(options) -> WattMeshController"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/frontend-ui-primitives.test.mjs",
+        "expect": "# pass 5"
+      },
+      "commit": "feat(frontend-ui): add Trusted-Types-safe P4/P5 modals and SVG chart renderers",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:3",
+      "subsystem": "frontend-ui",
+      "title": "Implement adaptive microgrid workbench controller (`sites/dispatch/ui/workbench.js`) and Spade layout stylesheet (`sites/dispatch/styles.css`)",
+      "plan": "docs/build/plans/2026-12-25-frontend-ui.md",
+      "depends_on": [
+        "frontend-ui:1",
+        "frontend-ui:2",
+        "frontend-data:3"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "sites/dispatch/ui/workbench.js",
+          "sites/dispatch/styles.css"
+        ],
+        "modify": [],
+        "test": [
+          "tests/frontend-workbench.test.mjs"
+        ]
+      },
+      "provides": [
+        "mountWattMeshWorkbench(options) -> Promise<MountedWorkbench>",
+        "sites/dispatch/styles.css"
+      ],
+      "requires": [
+        "sites/shared/tokens.css",
+        "createWattMeshController(options) -> WattMeshController",
+        "PRIVACY_DISCLOSURE_TEXT",
+        "CITY_PRESETS",
+        "MORPH_MODES",
+        "createConfirmationModal(doc) -> ActionConfirmHandler",
+        "createConsentModal(doc) -> ConsentModalHandler",
+        "renderHourlyFeederSvg(doc, hourly, selectedHour, onSelectHour) -> SVGElement",
+        "renderParetoFrontierSvg(doc, frontier, selectedId, onSelectPoint) -> SVGElement"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/frontend-workbench.test.mjs",
+        "expect": "# pass 5"
+      },
+      "commit": "feat(frontend-ui): implement Spade workbench renderer and layout stylesheet",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:4",
+      "subsystem": "frontend-ui",
+      "title": "Build Spade-faithful primary landing + embedded workbench (`sites/dispatch/index.html`) and dedicated full-viewport workbench (`sites/dispatch/console.html`)",
+      "plan": "docs/build/plans/2026-12-25-frontend-ui.md",
+      "depends_on": [
+        "frontend-ui:3",
+        "agentic-sites:6"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [],
+        "modify": [
+          "sites/dispatch/index.html",
+          "sites/dispatch/console.html"
+        ],
+        "test": [
+          "tests/frontend-dispatch-pages.test.mjs"
+        ]
+      },
+      "provides": [
+        "sites/dispatch/index.html (Spade landing + embedded arena)",
+        "sites/dispatch/console.html (Spade full workbench)"
+      ],
+      "requires": [
+        "mountWattMeshWorkbench(options) -> Promise<MountedWorkbench>",
+        "sites/dispatch/styles.css",
+        "sites/shared/tokens.css"
+      ],
+      "gate": {
+        "run": "node --test --test-reporter=tap tests/frontend-dispatch-pages.test.mjs tests/dispatch-site.test.mjs",
+        "expect": "# pass 9"
+      },
+      "commit": "feat(frontend-ui): build Spade landing page and full-viewport console workbench",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:5",
+      "subsystem": "frontend-ui",
+      "title": "Style the 3 companion peer origin status pages (`solar-coop`, `ev-fleet`, `arbiter`) coherently with shared Spade tokens",
+      "plan": "docs/build/plans/2026-12-25-frontend-ui.md",
+      "depends_on": [
+        "frontend-ui:1",
+        "agentic-sites:3",
+        "agentic-sites:4",
+        "agentic-sites:5"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": [
+          "sites/solar-coop/index.html",
+          "sites/ev-fleet/index.html",
+          "sites/arbiter/index.html"
+        ],
+        "test": [
+          "tests/frontend-peer-pages.test.mjs"
+        ]
+      },
+      "provides": [
+        "styled peer status pages (solar-coop, ev-fleet, arbiter)"
+      ],
+      "requires": [
+        "sites/shared/tokens.css",
+        "sites/solar-coop (network: suncrest_solar_coop, action: get_solar_supply_offer)",
+        "sites/ev-fleet (network: metro_ev_fleet, action: get_v2g_discharge_offer)",
+        "sites/arbiter (network: cleargrid_arbiter, action: evaluate_sealed_clearing)"
+      ],
+      "gate": {
+        "run": "node --test --test-reporter=tap tests/frontend-peer-pages.test.mjs tests/solar-coop-site.test.mjs tests/ev-fleet-site.test.mjs tests/arbiter-site.test.mjs",
+        "expect": "# pass 16"
+      },
+      "commit": "feat(frontend-ui): style companion peer origin pages with shared Spade tokens",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "frontend-ui:6",
+      "subsystem": "frontend-ui",
+      "title": "Playwright visual verification gate (`scripts/verify-ui-visuals.mjs` → `docs/design/build/*.png`)",
+      "plan": "docs/build/plans/2026-12-25-frontend-ui.md",
+      "depends_on": [
+        "frontend-ui:4",
+        "frontend-ui:5",
+        "conformance-and-deploy:1"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "scripts/verify-ui-visuals.mjs",
+          "docs/design/build/dispatch-landing-desktop.png",
+          "docs/design/build/dispatch-landing-mobile.png",
+          "docs/design/build/dispatch-negotiate-desktop.png",
+          "docs/design/build/dispatch-console-desktop.png",
+          "docs/design/build/dispatch-console-mobile.png",
+          "docs/design/build/solar-coop-desktop.png",
+          "docs/design/build/ev-fleet-desktop.png",
+          "docs/design/build/arbiter-desktop.png"
+        ],
+        "modify": [],
+        "test": [
+          "tests/visual-verification.test.mjs"
+        ]
+      },
+      "provides": [
+        "scripts/verify-ui-visuals.mjs",
+        "docs/design/build/*.png visual verification gate"
+      ],
+      "requires": [
+        "startLocalMesh(options) -> Promise<LocalMeshHandle>",
+        "sites/dispatch/index.html (Spade landing + embedded arena)",
+        "sites/dispatch/console.html (Spade full workbench)",
+        "styled peer status pages (solar-coop, ev-fleet, arbiter)"
+      ],
+      "gate": {
+        "run": "npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/visual-verification.test.mjs",
+        "expect": "# pass 1"
+      },
+      "commit": "test(frontend-ui): add Playwright desktop and mobile visual verification gate",
+      "human_gate": false,
       "allow_empty": false,
       "status": "pending"
     }

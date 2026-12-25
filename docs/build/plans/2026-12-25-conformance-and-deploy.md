@@ -811,7 +811,7 @@ Resolved heading list (exact order, verbatim):
 **Files:**
 - Test: `tests/mesh-conformance-e2e.test.mjs`
 
-**Depends on:** Task 2, Task 3, Task 4
+**Depends on:** Task 2, Task 3, Task 4, frontend-ui:6
 **Effort:** high
 **Provides:** `local 4-origin Stage-1 conformance verification`
 **Requires:** `startLocalMesh(options) -> Promise<LocalMeshHandle>`, `runSiteConformance(options) -> Promise<ConformanceRunResult>`
