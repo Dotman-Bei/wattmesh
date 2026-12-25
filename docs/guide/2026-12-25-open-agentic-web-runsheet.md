@@ -1,17 +1,17 @@
-# Guide Runsheet — Open Agentic Web Challenge
+# Guide Runsheet — Open Agentic Web Challenge (`WattMesh`)
 
-- **Event / Project:** Open Agentic Web Challenge (Cognizant AI Labs)
+- **Event / Project:** Open Agentic Web Challenge (Cognizant AI Labs) — **Project: `WattMesh`**
 - **Primary URLs:**
   - Portal: https://cognizant-agenticweb.devpost.com/
   - Official Rules: https://cognizant-agenticweb.devpost.com/rules
   - Host Repo: https://github.com/cognizant-ai-labs/agentic-web
   - MVP Spec: https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md
-- **Canonical Repo (`owner/name`):** `Dotman-Bei/open-agentic-web-2026` *(private; pipeline-created event-named repo — **rename to `<project-slug>` at Step 0 `idea-forge`**)*
-- **Local Clone:** `c:\Users\bamig\Documents\VIBE CODE\Heisbei Builds\open-agentic-web-2026`
-- **Deadline / Calendar:** **Jan 11, 2027 @ 5:00 pm GMT+1** (`8:00 am PT` / `16:00 UTC`) *(~16 days, 19 hours remaining from 2026-12-25 21:20 GMT+1)*
+- **Canonical Repo (`owner/name`):** **`Dotman-Bei/wattmesh`** *(private; renamed from `Dotman-Bei/open-agentic-web-2026` at Step 0; `origin` verified at `https://github.com/Dotman-Bei/wattmesh.git`)*
+- **Local Clone Path:** `c:\Users\bamig\Documents\VIBE CODE\Heisbei Builds\open-agentic-web-2026` *(local folder kept original event name; git remote is `Dotman-Bei/wattmesh`)*
+- **Deadline / Calendar:** **Jan 11, 2027 @ 5:00 pm GMT+1** (`8:00 am PT` / `16:00 UTC`) *(~16 days, 19 hours remaining from 2026-12-25 22:00 GMT+1)*
 - **Mandatory Live Uptime Window:** **Jan 11 – Jan 18, 2027 (5:00 pm PT)** minimum *(no login walls, paywalls, or bot challenges)*
 - **User Goal:** Win 1st place overall (`$5,000` cash + `$1,500` Otari credits + signed F1 helmet/cap/pullover)
-- **User Skills:** TypeScript/React, Python, Solidity/Foundry, etc. *(note: challenge is pure open-web HTTPS + JSON + JS + optional MCP/A2A — no blockchain required unless naturally justified)*
+- **User Skills:** TypeScript/React, Python, Solidity/Foundry, etc. *(WattMesh uses pure open-web HTTPS/JSON/ES modules + Node v22.23.4 + Cloudflare Pages/Workers; zero blockchain needed)*
 - **Guide Seat Active Model:** `Gemini Helium (High)` *(note: `.agents/routing.json` `gemini` profile targets `Gemini Carbon (High)` for `standard/high`, with `Gemini Helium (High)` as fallback)*
 
 ## Routing Profile
@@ -26,49 +26,47 @@
   - `0a`: **CLEAR** · `0`: **CLEAR** · `1`: **CLEAR** · `1.5`: **CLEAR** · `2`: **CLEAR** · `2.5`: **CLEAR** · `3`: **CLEAR**
   - Row 20 (Recorder Chromium + Playwright ffmpeg): `N-A (deferred)` until Step `2.5` scaffolds `demo/`.
   - Session-scoped rows (`5–8, 12–13, 17–18`): stamped `2026-12-25` (`c6c86fb1`); re-probe at boot in fresh sessions that depend on them.
-- **Flagged Gap for Step 2:** `conformance/README.md` notes *"Windows is untested"* for `node conformance/check_site.mjs` — verify early in Step `2` (or via WSL/CI).
+- **Architect Stage 4 Duty:** Append `Stack requirements` (e.g., `wrangler`, Node v22, `conformance/check_site.mjs` Windows check) to `docs/tollgate/2026-12-25-tollgate.md`.
 
 ## Goal & Strategy Decisions
 
-- **Pipeline Steps Planned:** `0a (DONE) → 0 → 1 → 1.5 (expected if UI / Frontend contract) → 2 → 2.5 → 3 (preflight + closing)`
-- **Confirmed Track Shortlist (Locked from `tracks.md`):**
-  - **No separate sponsor side-tracks exist** (max 1 prize per submission; Employee Prize excluded).
-  1. **Unified Overall Main Competition — 1st Place Target** (`$5,000` cash + `$1,500` Otari credits + signed F1 swag).
-     - **Stage 1 (Pass/Fail):** `node conformance/check_site.mjs https://your-site.example/` — non-negotiable green `PASS` across all 28 checks (`S1–P6`).
-     - **Stage 2 (4 × 25% equal weight, sequential tie-break):**
-       1. `Technological Implementation` (1st tie-breaker)
-       2. `Design` (2nd tie-breaker)
-       3. `Potential Impact` (3rd tie-breaker — explicitly rewards reusable OSS tools/services shared with the community)
-       4. `Quality of the Idea` (4th tie-breaker)
-  - **Partner Alignment (non-mandatory leverage inside the unified entry):** Deep WWAW MVP 0.3 / CRUSE / `sly_data` / `bridge/bridge-actions.js` mastery; BYOK support for **Mozilla Otari** (`api.otari.ai/api/v1` + `eu.api.otari.ai/api/v1`, noting Devpost requires Otari email + 1–2 sentences of feedback if used) alongside OpenRouter/OpenAI/Anthropic; optional NANDA `AgentFacts` / A2A card only if natural.
-- **Ecosystem Differentiation Mandate (from 316 live sites in `prior-art.md`):**
-  - Avoid bare security auditors/guards (`46%`, 145 sites), bare dev tools/linters (`52%`, 164 sites), and bare directories (`17%`, 55 sites).
-  - Multi-origin peer calls are table stakes (`88%` are peer-linked).
-  - High-value whitespace: **keyless/publisher-funded or local-model immediate UX** (`12%`, 37 sites) + **real MCP/A2A interop** (`11%`, 36 sites) + **non-chatbot/adaptive/CRUSE-first workspace UX** + **companion reusable OSS deliverable** backing a real-world flagship product.
-- **Risk Appetite Recommendation:** **`novel-wow`** *(confirmed default unless user overrides to `safe-feasible`)* — ~16.8 days remaining + winner-take-most unified competition favors a bold, complete, non-obvious product over a safe template clone.
-- **Calendar Fit:** Generous (~16.8 days remaining). Re-verify after Step `0` commits the brief's must-haves, multi-origin deployment topology, companion OSS scope, and `< 2:00` browser demo video plan.
-- **Demo Video Constraints (verified from `event.md` + manager clarifications):**
-  - Strictly **under 2 minutes** on public YouTube.
-  - Real browser footage of the running site (NOT AI-generated website imagery).
-  - AI/TTS voiceover (Kokoro default in `demo-studio`) and English captions **ARE permitted**.
-  - Free `$10` Otari vouchers are exhausted; Otari is optional.
+- **Winning Brief Locked:** `WattMesh` (`docs/idea-forge/2026-12-25-wattmesh-brief.md`, commit `f8fb5bd`)
+  - 4-origin WWAW MVP 0.3 community microgrid & V2G peak-shaving clearinghouse (`WattMesh Dispatch`, `Suncrest Solar Co-op`, `Metro EV Fleet Depot`, `ClearGrid Arbiter` + stateless CORS `/mcp` Worker).
+  - Live `api.open-meteo.com` telemetry (Austin, TX default + deterministic offline fixture fallback).
+  - Spec §7 non-chatbot self-morphing interface + deterministic sealed-bid Pareto arbiter + `sly_data` non-leak audit drawer + browser-confirmed `effect: "irreversible"` settlement + Web Crypto SHA-256 / ECDSA P-256 receipt.
+  - Companion Apache-2.0 OSS toolkit: `packages/wwaw-adaptive-arbiter` (`wwaw-morph.js` + `wwaw-sealed-arbiter.js`).
+- **Calendar-Fit Verdict (Checked 2026-12-25):** **GREEN — COMFORTABLE FIT**
+  - ~16.8 days remaining vs. ~6–9 days expected end-to-end (`1` ~0.5d, `1.5` ~0.5d, `2` ~3–5d, live `check_site.mjs` ~0.5–1d, `2.5` ~1d, `3` ~0.5–1d), leaving **~8–10 days of buffer**. No scope trim needed.
+- **Pipeline Steps Planned:** `0a (DONE) → 0 (DONE) → 1 → 1.5 (REQUIRED — UI) → 2 → 2.5 → 3 (preflight parallel after 1 + closing after 2.5)`
+  - **Step `1.5` (`/frontend-taste`):** **CONFIRMED ON** — WattMesh's signature demo moment is a calm microgrid monitor visibly morphing into a Sealed-Bid Negotiation Arena. Step `1` (`architect`) must emit `## Frontend contract` + `frontend-data` plan ONLY and leave visual decisions + `frontend-ui` plan to Step `1.5`.
+- **Track Shortlist (Unified Main Competition):**
+  1. **1st Place Overall** (`$5,000` cash + `$1,500` Otari credits + signed F1 swag; max 1 prize per entry; Employee Prize excluded).
+  - Stage 1 (Pass/Fail): `node conformance/check_site.mjs` green on all 4 deployed origins (especially primary).
+  - Stage 2 (4 × 25% equal, sequential tie-break): `Technological Implementation` → `Design` → `Potential Impact` → `Quality of the Idea`.
+- **Risk Appetite:** `novel-wow` (locked in brief).
+- **Flags Passed Forward to Step `1` (`architect`):**
+  1. Make deployed origin URLs configurable (in case `wattmesh*.pages.dev` subdomains are already taken on Cloudflare Pages).
+  2. Keep `conformance/check_site.mjs` Windows untested warning covered with an early spike / Linux CI fallback.
+  3. Keep any optional `publisher_funded` Workers AI proxy strictly distinct from `byok_router` (or omit for pure static `$0` reliability — workbench + Pareto preview already run keyless).
+  4. Verify `human_gate: true` on Cloudflare deploys, Worker deploys, Otari key checks, repo-public flip, and Devpost submission.
+  5. Note `docs/gates/submission-draft.md` must capture Otari email + 1–2 sentences feedback *if Otari is used*, companion 3 peer URLs + `/mcp` URL, and OSS toolkit URL (`packages/wwaw-adaptive-arbiter`).
 
 ## Step Status
 
 | Step | Skill | Active Model | Status | Baton Path / Commit |
 |---|---|---|---|---|
 | `0a` | `resource-extractor` | `Gemini Neon (High)` (`top`/`high`) | **DONE** | `docs/resources/2026-12-25-open-agentic-web/` (`89a4806`) + `docs/tollgate/2026-12-25-tollgate.md` (`0c9dc66`) |
-| `0` | `idea-forge` | Pending (`top` / `max`) | **NEXT** | `docs/idea-forge/*-brief.md` |
-| `1` | `architect` | Pending (`top` / `xhigh`) | Pending | `docs/build/{specs,plans,manifest.json}` + `docs/gates/submission-draft.md` |
-| `1.5` | `frontend-taste` | Pending (`top` / `high`) | Conditional (expected if UI) | `docs/design/frontend-reference.md` + `*-frontend-ui.md` |
+| `0` | `idea-forge` | `top` / `max` | **DONE** | `docs/idea-forge/2026-12-25-wattmesh-brief.md` (`f8fb5bd`), repo renamed → `Dotman-Bei/wattmesh` |
+| `1` | `architect` | Pending (`top` / `xhigh`) | **NEXT** | `docs/build/{specs,plans,manifest.json}` + `docs/gates/submission-draft.md` + tollgate stack rows |
+| `1.5` | `frontend-taste` | Pending (`top` / `high`) | Pending *(ON)* | `docs/design/frontend-reference.md` + `docs/design/ref/` + `*-frontend-ui.md` |
 | `2` | `orchestrator` | Pending (`top` / `high`) | Pending | Verified scoped task commits + `check_site.mjs` PASS |
 | `2.5` | `demo-studio` | Pending (`standard` / `high`) | Pending | `docs/demo/*-demo-script.md` + `demo/` + `< 2:00` YouTube URL |
-| `3` | `gate-concierge` | Pending (`standard` preflight / `top` closing) | Pending | `docs/gates/*-gate-ledger.md` + Devpost submission |
+| `3` | `gate-concierge` | Pending (`standard` preflight / `top` closing) | Pending *(preflight can start parallel after 1)* | `docs/gates/*-gate-ledger.md` + Devpost submission |
 
 ## Single Next Action
 
-Open a **fresh Antigravity session** set to **Tier `top` · Effort `max`** (`Gemini Neon (Extra)`, or `Gemini Helium (Extra)` on Free/Plus) and paste the Step `0` (`/idea-forge`) kickoff prompt. Note: `idea-forge` must rename `Dotman-Bei/open-agentic-web-2026` to `<project-slug>` after committing the winning brief.
+Open a **fresh Antigravity session** set to **Tier `top` · Effort `xhigh`** (`Gemini Neon (Extra)`, or `Gemini Helium (Extra)` on Free/Plus) and paste the Step `1` (`/architect`) kickoff prompt targeting `Dotman-Bei/wattmesh`.
 
 ## Open Blockers
 
-- None. *(All tollgate verdicts CLEAR; confirm `novel-wow` vs `safe-feasible` before pasting Step `0` if you want to override.)*
+- None. *(All tollgate verdicts CLEAR; calendar fit GREEN.)*
