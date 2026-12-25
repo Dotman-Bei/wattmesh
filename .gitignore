@@ -9,8 +9,9 @@ storage-state*.json
 # Dependencies & builds
 node_modules/
 dist/
-build/
+/build/
 .next/
+.cache/
 __pycache__/
 *.pyc
 .venv/
