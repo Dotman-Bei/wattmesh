@@ -1,0 +1,38 @@
+name: Stage 1 WWAW Conformance (Linux Chromium)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install devDependencies
+        run: npm ci
+
+      - name: Verify Chromium availability
+        run: |
+          if ! command -v google-chrome >/dev/null && ! command -v chromium-browser >/dev/null && ! command -v chromium >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y chromium-browser
+          fi
+
+      - name: Type-check and run unit tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Run 4-origin local Stage 1 conformance E2E
+        run: node --test --test-reporter=tap tests/mesh-conformance-e2e.test.mjs
