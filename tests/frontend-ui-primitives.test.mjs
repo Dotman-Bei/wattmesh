@@ -114,6 +114,20 @@ test("createConsentModal truncates preview to 140 chars and resolves allow / alw
   const pDecline = consentFn({ origin: "https://wattmesh-evfleet.pages.dev", preview: "Quote V2G" });
   doc.dispatchEvent({ type: "keydown", key: "Escape" });
   assert.equal(await pDecline, "decline");
+
+  const pRuntimeFields = consentFn({
+    peerOrigin: "https://wattmesh-arbiter.pages.dev",
+    peerLabel: "cleargrid_arbiter",
+    requestText: "Evaluate sealed bids for 17:00 peak",
+  });
+  const strongTexts = doc.body.queryAll((n) => n.tagName === "STRONG").map((n) => n.textContent);
+  assert.ok(strongTexts.includes("https://wattmesh-arbiter.pages.dev"));
+  assert.ok(strongTexts.includes("cleargrid_arbiter"));
+  const runtimePreviewEl = doc.body.queryAll((n) => n.getAttribute("data-wm-consent-preview") === "true")[0];
+  assert.equal(runtimePreviewEl.textContent, "Evaluate sealed bids for 17:00 peak");
+  const alwaysBtn = doc.body.queryAll((n) => n.getAttribute("data-wm-consent") === "always")[0];
+  alwaysBtn.dispatchEvent({ type: "click" });
+  assert.equal(await pRuntimeFields, "always");
 });
 
 test("renderHourlyFeederSvg builds 24 interactive hourly bars and triggers onSelectHour", () => {

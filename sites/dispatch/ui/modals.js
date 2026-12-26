@@ -14,6 +14,9 @@
  *   origin?: string,
  *   network?: string,
  *   preview?: string,
+ *   peerOrigin?: string,
+ *   peerLabel?: string,
+ *   requestText?: string,
  * }} ConsentRequestInput
  * @typedef {(proposalOrItems: SettlementSummaryInput | unknown[]) => Promise<boolean>} ActionConfirmHandler
  * @typedef {(req: ConsentRequestInput) => Promise<"allow" | "always" | "decline">} ConsentModalHandler
@@ -148,9 +151,9 @@ export function createConsentModal(doc = globalThis.document) {
   return function openConsentModal(req) {
     return new Promise((resolve) => {
       let settled = false;
-      const origin = String(req?.origin ?? "unknown-peer");
-      const network = String(req?.network ?? "peer_network");
-      const rawPreview = String(req?.preview ?? "Request public sealed supply quote.");
+      const origin = String(req?.origin ?? req?.peerOrigin ?? "unknown-peer");
+      const network = String(req?.network ?? req?.peerLabel ?? "peer_network");
+      const rawPreview = String(req?.preview ?? req?.requestText ?? "Request public sealed supply quote.");
       const preview = rawPreview.length > 140 ? `${rawPreview.slice(0, 137)}...` : rawPreview;
 
       const backdrop = el(doc, "div", "wm-modal-backdrop");
