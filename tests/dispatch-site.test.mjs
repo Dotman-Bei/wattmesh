@@ -90,13 +90,14 @@ test("dispatch bridge-actions exposes read-only get_grid_state across origins", 
   assert.equal("max_clearing_cents_kwh" in state, false);
 });
 
-test("dispatch index.html and console.html include agent-manifest link, light-DOM #agent-app, and safe data-agent-check start label", () => {
+test("dispatch index.html and console.html include agent-manifest link, light-DOM #agent-app, reference driver mode, and safe #btn-analyze-peak label", () => {
   const idx = fs.readFileSync("sites/dispatch/index.html", "utf8");
   const con = fs.readFileSync("sites/dispatch/console.html", "utf8");
   for (const html of [idx, con]) {
     assert.match(html, /<link rel="agent-manifest" href="\/agent-manifest\.json">/);
     assert.match(html, /id="agent-app"/);
-    assert.match(html, /data-agent-check="start"/);
-    assert.equal(/data-agent-check="start"[^>]*>(?:[^<]*)(sign in|log in|connect with|pay|buy|checkout|delete|remove)/i.test(html), false);
+    assert.match(html, /id="btn-analyze-peak"[^>]*>Analyze Peak Window<\/button>/);
+    assert.equal(html.includes('data-agent-check="start"'), false);
+    assert.equal(/id="btn-analyze-peak"[^>]*>(?:[^<]*)(sign in|log in|connect with|pay|buy|checkout|delete|remove)/i.test(html), false);
   }
 });

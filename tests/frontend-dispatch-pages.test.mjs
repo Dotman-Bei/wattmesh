@@ -31,11 +31,12 @@ test("dispatch console.html mounts dedicated full-viewport workbench and light-D
   assert.match(html, /mountWattMeshWorkbench/);
 });
 
-test("dispatch HTML pages preserve Stage-1 safe start label and contain zero reference brand leakage", () => {
+test("dispatch HTML pages use Cognizant reference driver mode, keep safe Analyze Peak Window button, and contain zero reference brand leakage", () => {
   for (const file of ["sites/dispatch/index.html", "sites/dispatch/console.html"]) {
     const html = fs.readFileSync(file, "utf8");
-    assert.match(html, /data-agent-check="start"/);
-    assert.equal(/data-agent-check="start"[^>]*>(?:[^<]*)(sign in|log in|connect with|pay|buy|checkout|delete|remove)/i.test(html), false);
+    assert.equal(html.includes('data-agent-check="start"'), false, `${file} must not emit data-agent-check="start"`);
+    assert.match(html, /id="btn-analyze-peak"[^>]*>Analyze Peak Window<\/button>/);
+    assert.equal(/id="btn-analyze-peak"[^>]*>(?:[^<]*)(sign in|log in|connect with|pay|buy|checkout|delete|remove)/i.test(html), false);
     assert.equal(/\bSpade\b/i.test(html), false, `Found reference brand name in ${file}`);
   }
 });

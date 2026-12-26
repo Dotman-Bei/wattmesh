@@ -99,10 +99,11 @@ const mockFetch = async () =>
     headers: { "content-type": "application/json" },
   });
 
-test("workbench.js never uses innerHTML and styles.css implements Spade landing + arena layout rules", () => {
+test("workbench.js never uses innerHTML or data-agent-check=start and styles.css implements Spade landing + arena layout rules", () => {
   const js = fs.readFileSync("sites/dispatch/ui/workbench.js", "utf8");
   const css = fs.readFileSync("sites/dispatch/styles.css", "utf8");
   assert.equal(/innerHTML/.test(js), false);
+  assert.equal(/data-agent-check/.test(js), false);
   assert.match(css, /\.wm-nav/);
   assert.match(css, /\.wm-hero/);
   assert.match(css, /\.wm-arena-frame/);
@@ -110,7 +111,7 @@ test("workbench.js never uses innerHTML and styles.css implements Spade landing 
   assert.match(css, /\.wm-receipt-card/);
 });
 
-test("mountWattMeshWorkbench loads Austin telemetry in calm monitor mode with safe data-agent-check start trigger", async () => {
+test("mountWattMeshWorkbench loads Austin telemetry in calm monitor mode with #btn-analyze-peak trigger", async () => {
   const doc = createStubDocument();
   const mounted = await mountWattMeshWorkbench({
     doc: /** @type {unknown} */ (doc),
@@ -121,8 +122,9 @@ test("mountWattMeshWorkbench loads Austin telemetry in calm monitor mode with sa
   });
   assert.equal(mounted.controller.getState().mode, "monitor");
   assert.equal(doc.body.getAttribute("data-wwaw-mode"), "monitor");
-  const startBtn = doc.mount.queryAll((n) => n.getAttribute("data-agent-check") === "start")[0];
+  const startBtn = doc.mount.queryAll((n) => n.id === "btn-analyze-peak")[0];
   assert.ok(startBtn);
+  assert.equal(startBtn.getAttribute("data-agent-check"), null);
   assert.equal(startBtn.textContent, "Analyze Peak Window");
 });
 
@@ -135,7 +137,7 @@ test("clicking Analyze Peak Window morphs monitor -> negotiate and renders 0-lea
     fetchImpl: mockFetch,
     bootRuntime: false,
   });
-  const startBtn = doc.mount.queryAll((n) => n.getAttribute("data-agent-check") === "start")[0];
+  const startBtn = doc.mount.queryAll((n) => n.id === "btn-analyze-peak")[0];
   startBtn.dispatchEvent({ type: "click" });
   assert.equal(mounted.controller.getState().mode, "negotiate");
   assert.equal(doc.body.getAttribute("data-wwaw-mode"), "negotiate");
@@ -186,4 +188,13 @@ test("mountWattMeshWorkbench supports initialQuery peak=17&zeroDiesel=1 for dete
   });
   assert.equal(mounted.controller.getState().mode, "negotiate");
   assert.equal(mounted.controller.getState().zeroDiesel, true);
+});
+
+test("negotiate-mode CSS preserves dark #090F05 ink on .wm-nav .wm-btn-secondary and .wm-origin-card", () => {
+  const tokens = fs.readFileSync("sites/shared/tokens.css", "utf8");
+  const styles = fs.readFileSync("sites/dispatch/styles.css", "utf8");
+  assert.equal(/\[data-wwaw-mode="negotiate"\]\s+\.wm-btn-secondary\b/.test(tokens), false);
+  assert.match(tokens, /\[data-wwaw-mode="negotiate"\]\s+\.wm-arena-frame\s+\.wm-btn-secondary/);
+  assert.match(styles, /\[data-wwaw-mode="negotiate"\]\s+\.wm-nav\s+\.wm-btn-secondary[\s\S]*?color:\s*(var\(--wm-text\)|#090F05)/i);
+  assert.match(styles, /\[data-wwaw-mode="negotiate"\]\s+\.wm-origin-card[\s\S]*?color:\s*(var\(--wm-text\)|#090F05)/i);
 });

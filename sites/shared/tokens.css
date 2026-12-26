@@ -281,8 +281,8 @@ a {
   border-color: var(--wm-border);
 }
 
-[data-wwaw-mode="negotiate"] .wm-btn-secondary,
-[data-wwaw-mode="settled"] .wm-btn-secondary {
+[data-wwaw-mode="negotiate"] .wm-arena-frame .wm-btn-secondary,
+[data-wwaw-mode="settled"] .wm-arena-frame .wm-btn-secondary {
   background: transparent;
   color: var(--wm-forest-text);
   border-color: var(--wm-forest-border);

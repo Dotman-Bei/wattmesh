@@ -81,6 +81,13 @@
   border-color: var(--wm-forest-border);
 }
 
+[data-wwaw-mode="negotiate"] .wm-nav .wm-btn-secondary,
+[data-wwaw-mode="settled"] .wm-nav .wm-btn-secondary {
+  background: var(--wm-surface-subtle);
+  color: #090F05;
+  border-color: var(--wm-border);
+}
+
 /* Hero & Embedded Live Stage inside Ruler Rails */
 .wm-hero-wrap {
   padding: 18px 0 36px;
@@ -507,6 +514,33 @@
 .wm-origin-card {
   padding: 18px;
   background: var(--wm-canvas);
+  color: #090F05;
+  border-color: var(--wm-border);
+}
+
+[data-wwaw-mode="negotiate"] .wm-origin-card,
+[data-wwaw-mode="settled"] .wm-origin-card {
+  background: var(--wm-canvas);
+  color: #090F05;
+  border-color: var(--wm-border);
+}
+
+[data-wwaw-mode="negotiate"] .wm-origin-card::before,
+[data-wwaw-mode="negotiate"] .wm-origin-card::after,
+[data-wwaw-mode="settled"] .wm-origin-card::before,
+[data-wwaw-mode="settled"] .wm-origin-card::after {
+  border-color: var(--wm-border-strong);
+}
+
+[data-wwaw-mode="negotiate"] .wm-origin-card .wm-bracket,
+[data-wwaw-mode="settled"] .wm-origin-card .wm-bracket,
+[data-wwaw-mode="negotiate"] .wm-arch-copy .wm-bracket,
+[data-wwaw-mode="settled"] .wm-arch-copy .wm-bracket,
+[data-wwaw-mode="negotiate"] .wm-runtime-dock .wm-bracket,
+[data-wwaw-mode="settled"] .wm-runtime-dock .wm-bracket,
+[data-wwaw-mode="negotiate"] .wm-nav .wm-bracket,
+[data-wwaw-mode="settled"] .wm-nav .wm-bracket {
+  color: var(--wm-text-muted);
 }
 
 .wm-origin-card h3 {

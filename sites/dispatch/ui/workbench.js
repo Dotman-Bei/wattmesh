@@ -272,7 +272,6 @@ export async function mountWattMeshWorkbench(options = {}) {
     const startBtn = h(doc, "button", "wm-btn wm-btn-primary", "Analyze Peak Window");
     startBtn.id = "btn-analyze-peak";
     startBtn.setAttribute("type", "button");
-    startBtn.setAttribute("data-agent-check", "start");
     startBtn.addEventListener("click", () => {
       inspectedFrontierId = null;
       statusNotice = "Activated 4-origin sealed-bid Pareto negotiation for peak window.";
