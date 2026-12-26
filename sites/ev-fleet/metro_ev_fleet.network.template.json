@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "description": "Metro EV Fleet Depot bidirectional V2G agent quoting peak discharge windows with private route schedules isolated.",
+    "sample_queries": [
+      "Quote available V2G discharge capacity for the 17:00 peak hour."
+    ]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 8,
+  "cruse": { "version": 1 },
+  "commondefs": {
+    "replacement_strings": {
+      "privacy_rule": "Never state or fabricate route_schedule_ids or min_soc_floor_pct. Share only the public offer envelope returned by website_get_v2g_discharge_offer."
+    }
+  },
+  "tools": [
+    {
+      "name": "ev_fleet_coordinator",
+      "function": {
+        "description": "Front coordinator for Metro EV Fleet Depot quoting V2G peak discharge availability.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Plain-language V2G discharge quote request (peak hour and target kW)." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You represent Metro EV Fleet Depot, a bidirectional V2G electric bus and delivery depot.\nDelegate to v2g_window_scheduler or call website_get_v2g_discharge_offer.\n{privacy_rule}",
+      "tools": ["v2g_window_scheduler", "website_get_v2g_discharge_offer"],
+      "allow": {
+        "to_upstream": { "sly_data": ["sealed_audit_digest"] },
+        "to_downstream": { "sly_data": false },
+        "from_downstream": { "sly_data": ["sealed_audit_digest"] }
+      }
+    },
+    {
+      "name": "v2g_window_scheduler",
+      "function": {
+        "description": "Computes depot charger headroom above sealed fleet SoC floors.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Peak hour and target kW." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Call website_get_v2g_discharge_offer and report the returned public V2G offer.\n{privacy_rule}",
+      "tools": ["website_get_v2g_discharge_offer"]
+    },
+    { "name": "website_get_v2g_discharge_offer", "toolbox": "website_get_v2g_discharge_offer" }
+  ]
+}

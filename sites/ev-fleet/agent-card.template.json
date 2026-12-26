@@ -1,0 +1,21 @@
+{
+  "name": "Metro EV Fleet Depot",
+  "description": "WWAW MVP 0.3 peer agent quoting bidirectional V2G fleet discharge windows with private routes isolated.",
+  "url": "{{EVFLEET_URL}}",
+  "version": "1.0.0",
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "skills": [
+    {
+      "id": "get_v2g_discharge_offer",
+      "name": "Quote Sealed V2G Discharge Window",
+      "description": "Returns bidirectional kW capacity, ask c/kWh, carbon intensity, and SHA-256 commitment."
+    }
+  ],
+  "agentFacts": {
+    "id": "did:web:wattmesh:metro-ev-fleet",
+    "handle": "@wattmesh/metro-ev-fleet",
+    "owner": "WattMesh Open Agentic Web Challenge",
+    "endpoint": "{{EVFLEET_URL}}/metro_ev_fleet",
+    "capabilities": ["wwaw-mvp-0.3", "action-bridge-read", "sly-data-compartment"]
+  }
+}
