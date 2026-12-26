@@ -3,38 +3,47 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>WattMesh Console — Adaptive Negotiation Arena</title>
+    <title>WattMesh Console — Adaptive Sealed-Bid Negotiation Arena</title>
     <link rel="agent-manifest" href="/agent-manifest.json">
     <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body data-wattmesh-origin="dispatch-console" data-wwaw-mode="monitor">
-    <main id="wattmesh-console-root">
-      <header>
-        <h1>WattMesh Dispatch Console</h1>
-        <nav aria-label="Console navigation">
-          <a href="./index.html">Overview</a>
-        </nav>
-      </header>
-      <section id="microgrid-workbench" aria-label="Adaptive Negotiation Arena">
-        <button type="button" id="btn-analyze-peak" data-agent-check="start">Analyze Peak Window</button>
-        <div id="workbench-status" aria-live="polite"></div>
-      </section>
-      <section id="agent-app" aria-label="WattMesh Agent Runtime">
-        <div data-ns-slot="header"></div>
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
-        <div data-ns-slot="settings"></div>
-      </section>
-    </main>
+    <header class="wm-nav wm-nav-console">
+      <div class="wm-nav-inner">
+        <a class="wm-brand" href="./index.html">
+          <span class="wm-brand-mark" aria-hidden="true"></span>
+          <span>WATTMESH CONSOLE</span>
+        </a>
+        <span class="wm-mode-pill" id="wm-mode-pill">MODE: MONITOR</span>
+        <span class="wm-bracket" id="wm-ribbon-status">AUSTIN FEEDER · KEYLESS WORKBENCH</span>
+        <a class="wm-btn wm-btn-secondary" href="./index.html">← Overview</a>
+      </div>
+    </header>
+
+    <div class="wm-ruler-stage">
+      <main id="wattmesh-console-root" class="wm-console-main">
+        <div class="wm-arena-frame">
+          <section id="microgrid-workbench" aria-label="Adaptive Negotiation Arena">
+            <button type="button" id="btn-analyze-peak" class="wm-btn wm-btn-primary" data-agent-check="start">Analyze Peak Window</button>
+          </section>
+        </div>
+
+        <aside aria-label="WWAW Agent Runtime Dock">
+          <div class="wm-bracket" style="margin-bottom: 8px;">[WWAW 0.3 AGENT RUNTIME · BYOK]</div>
+          <section id="agent-app" aria-label="WattMesh Agent Runtime">
+            <div data-ns-slot="header"></div>
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+            <div data-ns-slot="settings"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
     <script type="module">
-      import { boot } from "./runtime/index.js";
-      const siteBase = new URL("./", import.meta.url).href;
-      const booted = await boot("#agent-app", {
-        originUrl: siteBase,
-        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
-      });
-      booted.engine.onActionConfirm = async () => false;
-      booted.engine.onConsent = async () => "decline";
+      import { mountWattMeshWorkbench } from "./ui/workbench.js";
+      await mountWattMeshWorkbench();
     </script>
   </body>
 </html>

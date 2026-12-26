@@ -3,39 +3,193 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>WattMesh — Open Agentic Web Microgrid Clearinghouse</title>
+    <title>WattMesh — 4-Origin Open Agentic Web Microgrid Clearinghouse</title>
     <link rel="agent-manifest" href="/agent-manifest.json">
     <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body data-wattmesh-origin="dispatch" data-wwaw-mode="monitor">
-    <main id="wattmesh-root">
-      <header>
-        <h1>WattMesh</h1>
-        <p>4-origin Open Agentic Web community microgrid and V2G peak-shaving sealed-bid Pareto clearinghouse.</p>
-        <nav aria-label="Primary navigation">
-          <a href="./console.html">Open Full Console</a>
+    <div class="wm-ribbon">
+      <span class="wm-ribbon-badge">LIVE</span>
+      <span id="wm-ribbon-status">AUSTIN MICROGRID · 4-ORIGIN WWAW 0.3 MESH · ZERO LOGIN WALL</span>
+      <a href="./console.html">OPEN CONSOLE →</a>
+    </div>
+
+    <header class="wm-nav">
+      <div class="wm-nav-inner">
+        <a class="wm-brand" href="./index.html">
+          <span class="wm-brand-mark" aria-hidden="true"></span>
+          <span>WATTMESH</span>
+        </a>
+        <nav class="wm-nav-links" aria-label="Primary navigation">
+          <a href="#arena">Live Arena</a>
+          <a href="#mesh">4-Origin Mesh</a>
+          <a href="#privacy">Privacy Proof</a>
+          <a href="#runtime">Agent Runtime</a>
         </nav>
-      </header>
-      <section id="microgrid-workbench" aria-label="Live Microgrid Console">
-        <button type="button" id="btn-analyze-peak" data-agent-check="start">Analyze Peak Window</button>
-        <div id="workbench-status" aria-live="polite"></div>
+        <a class="wm-btn wm-btn-secondary" href="./console.html">Open Console</a>
+      </div>
+    </header>
+
+    <main id="wattmesh-root">
+      <div class="wm-hero-wrap" id="arena">
+        <div class="wm-ruler-stage">
+          <div class="wm-arena-frame">
+            <div class="wm-hero">
+              <h1>Community microgrids that clear peaks without diesel.</h1>
+              <p class="wm-hero-sub">
+                Live Austin solar telemetry physically morphs into a 4-origin sealed-bid Pareto arena with protocol-isolated sly_data and verifiable ECDSA P-256 receipts.
+              </p>
+              <div class="wm-hero-actions">
+                <span class="wm-mode-pill" id="wm-mode-pill">MODE: MONITOR</span>
+                <a class="wm-btn wm-btn-secondary" href="./console.html">Open Full Console</a>
+              </div>
+            </div>
+
+            <section id="microgrid-workbench" aria-label="Live Adaptive Microgrid Workbench">
+              <button type="button" id="btn-analyze-peak" class="wm-btn wm-btn-primary" data-agent-check="start">Analyze Peak Window</button>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <section class="wm-protocol-strip" aria-label="Open standards and infrastructure">
+        <div class="wm-proto-mark">WWAW MVP 0.3</div>
+        <div class="wm-proto-mark">OPEN-METEO LIVE</div>
+        <div class="wm-proto-mark">CLEARGRID CORS MCP</div>
+        <div class="wm-proto-mark">APACHE-2.0 TOOLKIT</div>
       </section>
-      <section id="agent-app" aria-label="WattMesh Agent Runtime">
-        <div data-ns-slot="header"></div>
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
-        <div data-ns-slot="settings"></div>
+
+      <section class="wm-section">
+        <div class="wm-forest-slab wm-statement-slab">
+          <h2>
+            Municipal utilities fire diesel peakers every afternoon,
+            <span class="wm-lime-em">because neighborhood solar co-ops and EV fleets cannot negotiate privately across separate websites.</span>
+          </h2>
+        </div>
+      </section>
+
+      <section class="wm-section" id="mesh">
+        <div class="wm-arch-grid">
+          <div class="wm-arch-copy">
+            <div class="wm-bracket">[4-ORIGIN FEDERATED MESH]</div>
+            <h2>Four independent origins, one browser-executed clearinghouse.</h2>
+            <p>
+              Each cooperative publishes its own WWAW 0.3 manifest, action bridge, and N11 sly_data allow-list. Visiting WattMesh executes cross-origin negotiation locally with explicit visitor consent and browser-confirmed settlement.
+            </p>
+          </div>
+          <div class="wm-origin-cards">
+            <article class="wm-notch-card wm-origin-card">
+              <div class="wm-bracket">ORIGIN 01 · PRIMARY</div>
+              <h3>WattMesh Dispatch</h3>
+              <p>4-agent feeder coordinator managing Open-Meteo forecasts, Spec §7 adaptive morphing, and ECDSA P-256 settlement.</p>
+              <a class="wm-origin-link" data-wm-origin-link="dispatch" data-wm-origin-host="true" href="./console.html">▸ wattmesh.pages.dev</a>
+            </article>
+            <article class="wm-notch-card wm-origin-card">
+              <div class="wm-bracket">ORIGIN 02 · PEER</div>
+              <h3>Suncrest Solar Co-op</h3>
+              <p>Quotes rooftop PV and stationary battery kW via cross-origin action bridge while isolating member reserve floors.</p>
+              <a class="wm-origin-link" data-wm-origin-link="solar-coop" data-wm-origin-host="true" href="https://wattmesh-solar.pages.dev">▸ wattmesh-solar.pages.dev</a>
+            </article>
+            <article class="wm-notch-card wm-origin-card">
+              <div class="wm-bracket">ORIGIN 03 · PEER</div>
+              <h3>Metro EV Fleet Depot</h3>
+              <p>Quotes bidirectional V2G bus discharge windows while keeping route schedules and SoC floors inside sly_data.</p>
+              <a class="wm-origin-link" data-wm-origin-link="ev-fleet" data-wm-origin-host="true" href="https://wattmesh-evfleet.pages.dev">▸ wattmesh-evfleet.pages.dev</a>
+            </article>
+            <article class="wm-notch-card wm-origin-card">
+              <div class="wm-bracket">ORIGIN 04 · MCP ARBITER</div>
+              <h3>ClearGrid Arbiter</h3>
+              <p>Computes deterministic Pareto frontiers and verifies dispatch receipts via stateless CORS JSON-RPC MCP.</p>
+              <a class="wm-origin-link" data-wm-origin-link="arbiter" data-wm-origin-host="true" href="https://wattmesh-arbiter.pages.dev">▸ wattmesh-arbiter.pages.dev</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wm-section" id="privacy">
+        <div class="wm-forest-slab wm-proof-band">
+          <h2>Protocol-enforced privacy and verifiable clean dispatch</h2>
+          <div class="wm-proof-grid">
+            <div class="wm-proof-tile">
+              <span class="wm-proof-num">0</span>
+              <p>Private sly_data fields serialized into cross-origin bridge payloads, peer prompts, or LLM contexts.</p>
+            </div>
+            <div class="wm-proof-tile">
+              <span class="wm-proof-num">0.625 kg</span>
+              <p>Diesel peaker CO2 benchmark per kWh displaced by Pareto-cleared community Solar + V2G bids.</p>
+            </div>
+            <div class="wm-proof-tile">
+              <span class="wm-proof-num">P-256</span>
+              <p>Web Crypto ECDSA signature and canonical SHA-256 digest stamped only after browser confirmation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wm-section" id="runtime">
+        <div class="wm-runtime-dock">
+          <div>
+            <div class="wm-bracket">[WWAW 0.3 BROWSER RUNTIME · BYOK]</div>
+            <h2>Run live multi-agent orchestration across all 4 origins.</h2>
+            <p>
+              Core monitoring, adaptive UI morphing, Pareto clearing, and receipt signing run keyless on load. Connect Mozilla Otari, OpenRouter, OpenAI, Anthropic, or Gemini below to invoke live cross-origin agent delegation.
+            </p>
+          </div>
+          <section id="agent-app" aria-label="WattMesh Agent Runtime">
+            <div data-ns-slot="header"></div>
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+            <div data-ns-slot="settings"></div>
+          </section>
+        </div>
       </section>
     </main>
+
+    <footer class="wm-forest-slab wm-footer">
+      <div class="wm-footer-inner">
+        <div class="wm-footer-cta">
+          <h2>Clear every peak hour <span class="wm-lime-em">without burning diesel.</span></h2>
+          <a class="wm-btn wm-btn-primary" href="./console.html">Launch Full Workbench</a>
+        </div>
+        <div class="wm-footer-cols">
+          <div>
+            <h3>Federated Origins</h3>
+            <ul>
+              <li><a href="./console.html">WattMesh Dispatch Console</a></li>
+              <li><a data-wm-origin-link="solar-coop" href="https://wattmesh-solar.pages.dev">▸ Suncrest Solar Co-op</a></li>
+              <li><a data-wm-origin-link="ev-fleet" href="https://wattmesh-evfleet.pages.dev">▸ Metro EV Fleet Depot</a></li>
+              <li><a data-wm-origin-link="arbiter" href="https://wattmesh-arbiter.pages.dev">▸ ClearGrid Arbiter</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Machine Discovery</h3>
+            <ul>
+              <li><a href="/agent-manifest.json">/agent-manifest.json</a></li>
+              <li><a href="/wattmesh_dispatch.network.json">/wattmesh_dispatch.network.json</a></li>
+              <li><a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a></li>
+              <li><a href="/links.json">/links.json</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Open-Source Toolkit</h3>
+            <ul>
+              <li>packages/wwaw-adaptive-arbiter</li>
+              <li>wwaw-morph.js (Spec §7)</li>
+              <li>wwaw-sealed-arbiter.js (Apache-2.0)</li>
+              <li>Open Agentic Web Challenge 2026</li>
+            </ul>
+          </div>
+        </div>
+        <p class="wm-disclosure">
+          Privacy scope: Under WWAW MVP 0.3, peer agent networks execute client-side inside the visitor's browser. Private fields (max_clearing_cents_kwh, critical_feeder_id, member_reserve_cents_kwh, route_schedule_ids, min_soc_floor_pct) are enforced as protocol-level sly_data compartments—never serialized into cross-origin bridge returns, peer request prompts, published manifests, or to_upstream/from_downstream allow-lists, and never exposed to LLM model contexts. This is protocol-enforced agent isolation, not server-side TEE/MPC secrecy against a visitor inspecting their own browser DevTools.
+        </p>
+      </div>
+    </footer>
+
     <script type="module">
-      import { boot } from "./runtime/index.js";
-      const siteBase = new URL("./", import.meta.url).href;
-      const booted = await boot("#agent-app", {
-        originUrl: siteBase,
-        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
-      });
-      booted.engine.onActionConfirm = async () => false;
-      booted.engine.onConsent = async () => "decline";
+      import { mountWattMeshWorkbench } from "./ui/workbench.js";
+      await mountWattMeshWorkbench();
     </script>
   </body>
 </html>
