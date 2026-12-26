@@ -1,0 +1,77 @@
+{
+  "brand": "WattMesh Dispatch Console",
+  "networks": [
+    {
+      "name": "wattmesh_dispatch",
+      "front_man": "grid_coordinator",
+      "hocon": "./wattmesh_dispatch.network.json",
+      "description": "Municipal microgrid peak-shaving dispatcher coordinating sealed Solar Co-op and EV Fleet V2G bids through ClearGrid Arbiter with strict sly_data compartments.",
+      "tags": ["agentified-website", "wattmesh", "microgrid", "v2g", "pareto"],
+      "sample_queries": [
+        "Check live Austin solar irradiance and find the 17:00 peak shortfall.",
+        "Focus on the 17:00 peak with Zero Diesel priority and negotiate a Pareto-optimal split across Suncrest Solar Co-op, Metro EV Fleet Depot, and ClearGrid Arbiter.",
+        "Preview the sealed-bid Pareto frontier for a 142 kW peak deficit.",
+        "Commit the 142 kW peak-shaving dispatch settlement for 17:00."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "{{SOLAR_URL}}",
+    "{{EVFLEET_URL}}",
+    "{{ARBITER_URL}}"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the three declared WattMesh peer origins after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "wattmesh_dispatch",
+    "front_man": "grid_coordinator",
+    "available": false,
+    "reason": "Static browser-executed primary dispatcher; ClearGrid Arbiter publishes the live CORS MCP endpoint."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "wattmesh_dispatch",
+        "front_man": "grid_coordinator",
+        "aliases": ["wattmesh_dispatch", "grid_coordinator"],
+        "url": "wattmesh_dispatch"
+      }
+    ],
+    "imports": [
+      "{{SOLAR_URL}}/suncrest_solar_coop",
+      "{{EVFLEET_URL}}/metro_ev_fleet",
+      "{{ARBITER_URL}}/cleargrid_arbiter"
+    ],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_grid_state",
+      "fetch_live_forecast",
+      "set_grid_focus",
+      "run_pareto_preview",
+      "commit_dispatch_settlement"
+    ]
+  }
+}

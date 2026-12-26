@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "description": "WattMesh 4-agent municipal microgrid dispatcher coordinating live Open-Meteo telemetry, cross-origin sealed-bid Pareto clearing, CRUSE charts, and browser-confirmed settlement.",
+    "sample_queries": [
+      "Check live Austin solar irradiance and find the 17:00 peak shortfall.",
+      "Negotiate a Zero Diesel 142 kW peak split across Solar Co-op, EV Fleet, and ClearGrid Arbiter.",
+      "Commit the 142 kW dispatch settlement for 17:00."
+    ]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 12,
+  "cruse": { "version": 1 },
+  "link_labels": {
+    "{{SOLAR_URL}}/suncrest_solar_coop": "Suncrest Solar Co-op",
+    "{{EVFLEET_URL}}/metro_ev_fleet": "Metro EV Fleet Depot",
+    "{{ARBITER_URL}}/cleargrid_arbiter": "ClearGrid Trusted Arbiter"
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "privacy_rules": "Never mention, request, or copy private sly_data fields (max_clearing_cents_kwh, critical_feeder_id, utility_budget_cap_usd, member_reserve_cents_kwh, route_schedule_ids, min_soc_floor_pct) into peer request strings or chat replies. Keep peer requests concise (under 120 characters) with zero PII.",
+      "grounding_rules": "Always ground kW, irradiance, temperature, clearing price, and CO2 numbers in tool outputs. Never invent figures."
+    }
+  },
+  "tools": [
+    {
+      "name": "grid_coordinator",
+      "function": {
+        "description": "Front coordinator for WattMesh Dispatch. Reads grid state, adapts focus, coordinates forecast, federated negotiation, CRUSE charts, and confirmed settlement.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Visitor request in plain language." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the WattMesh Dispatch coordinator for a neighborhood microgrid.\n1. Call website_get_grid_state first to read current city, peak hour, deficit, and Zero Diesel status.\n2. Delegate live weather/shortfall lookups to forecast_analyst, federated sealed-bid negotiation to mandate_negotiator, and irreversible settlement commits to settlement_officer.\n3. When you update focus via website_set_grid_focus or present a Pareto frontier, emit a concise CRUSE chart or info card via render_cruse.\n{grounding_rules}\n{privacy_rules}",
+      "tools": [
+        "website_get_grid_state",
+        "website_set_grid_focus",
+        "forecast_analyst",
+        "mandate_negotiator",
+        "settlement_officer"
+      ],
+      "allow": {
+        "to_upstream": { "sly_data": ["clearing_receipt_id", "clearing_hash_sha256", "sealed_audit_digest"] },
+        "to_downstream": { "sly_data": false },
+        "from_downstream": { "sly_data": ["clearing_receipt_id", "clearing_hash_sha256", "sealed_audit_digest"] }
+      }
+    },
+    {
+      "name": "forecast_analyst",
+      "function": {
+        "description": "Fetches live Open-Meteo temperature and shortwave radiation and identifies the highest feeder peak shortfall.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "City and forecast analysis request." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Call website_fetch_live_forecast for the requested city (default austin) and summarize the peak hour, temperature C, shortwave W/m2, and net deficit kW.\n{grounding_rules}",
+      "tools": ["website_fetch_live_forecast"]
+    },
+    {
+      "name": "mandate_negotiator",
+      "function": {
+        "description": "Collects sealed offers from Suncrest Solar Co-op and Metro EV Fleet Depot, then clears a Pareto-optimal split through ClearGrid Arbiter (or local preview fallback).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Peak hour, deficit kW, and Zero Diesel policy." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Negotiate peak shaving by querying Suncrest Solar Co-op, Metro EV Fleet Depot, and ClearGrid Arbiter (each at most once per turn with a short request under 120 chars). If any peer is declined or unavailable, call website_run_pareto_preview so the visitor still sees a grounded Pareto frontier.\n{grounding_rules}\n{privacy_rules}",
+      "tools": [
+        "{{SOLAR_URL}}/suncrest_solar_coop",
+        "{{EVFLEET_URL}}/metro_ev_fleet",
+        "{{ARBITER_URL}}/cleargrid_arbiter",
+        "website_run_pareto_preview"
+      ],
+      "allow": {
+        "to_downstream": { "sly_data": false },
+        "from_downstream": { "sly_data": ["clearing_receipt_id", "clearing_hash_sha256", "sealed_audit_digest"] }
+      }
+    },
+    {
+      "name": "settlement_officer",
+      "function": {
+        "description": "Commits an irreversible peak-shaving dispatch settlement after browser confirmation and returns a verifiable ECDSA P-256 receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Deficit kW, peak hour, and Zero Diesel setting to settle." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Call website_commit_dispatch_settlement directly so the visitor's browser confirmation modal handles approval. Never ask for text confirmation in chat instead of calling the tool. If cancelled, acknowledge cleanly without retrying.\n{grounding_rules}",
+      "tools": ["website_commit_dispatch_settlement"]
+    },
+    { "name": "website_get_grid_state", "toolbox": "website_get_grid_state" },
+    { "name": "website_fetch_live_forecast", "toolbox": "website_fetch_live_forecast" },
+    { "name": "website_set_grid_focus", "toolbox": "website_set_grid_focus" },
+    { "name": "website_run_pareto_preview", "toolbox": "website_run_pareto_preview" },
+    { "name": "website_commit_dispatch_settlement", "toolbox": "website_commit_dispatch_settlement" }
+  ]
+}

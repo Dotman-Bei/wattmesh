@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WattMesh — Open Agentic Web Microgrid Clearinghouse</title>
+    <link rel="agent-manifest" href="/agent-manifest.json">
+    <link rel="stylesheet" href="./tokens.css">
+  </head>
+  <body data-wattmesh-origin="dispatch" data-wwaw-mode="monitor">
+    <main id="wattmesh-root">
+      <header>
+        <h1>WattMesh</h1>
+        <p>4-origin Open Agentic Web community microgrid and V2G peak-shaving sealed-bid Pareto clearinghouse.</p>
+        <nav aria-label="Primary navigation">
+          <a href="./console.html">Open Full Console</a>
+        </nav>
+      </header>
+      <section id="microgrid-workbench" aria-label="Live Microgrid Console">
+        <button type="button" id="btn-analyze-peak" data-agent-check="start">Analyze Peak Window</button>
+        <div id="workbench-status" aria-live="polite"></div>
+      </section>
+      <section id="agent-app" aria-label="WattMesh Agent Runtime">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </section>
+    </main>
+    <script type="module">
+      import { boot } from "./runtime/index.js";
+      const siteBase = new URL("./", import.meta.url).href;
+      const booted = await boot("#agent-app", {
+        originUrl: siteBase,
+        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+      });
+      booted.engine.onActionConfirm = async () => false;
+      booted.engine.onConsent = async () => "decline";
+    </script>
+  </body>
+</html>

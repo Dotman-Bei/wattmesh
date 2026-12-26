@@ -1,0 +1,26 @@
+{
+  "name": "WattMesh Dispatch",
+  "description": "4-origin Open Agentic Web community microgrid and V2G peak-shaving sealed-bid Pareto clearinghouse.",
+  "url": "{{DISPATCH_URL}}",
+  "version": "1.0.0",
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "skills": [
+    {
+      "id": "negotiate_peak_shaving",
+      "name": "Federated Sealed-Bid Peak Shaving",
+      "description": "Coordinates live Open-Meteo grid forecasting, cross-origin Solar Co-op and V2G Fleet bids, Pareto clearing, and ECDSA P-256 receipts."
+    }
+  ],
+  "agentFacts": {
+    "id": "did:web:wattmesh:dispatch",
+    "handle": "@wattmesh/dispatch",
+    "owner": "WattMesh Open Agentic Web Challenge",
+    "endpoint": "{{DISPATCH_URL}}/wattmesh_dispatch",
+    "peers": [
+      "{{SOLAR_URL}}/suncrest_solar_coop",
+      "{{EVFLEET_URL}}/metro_ev_fleet",
+      "{{ARBITER_URL}}/cleargrid_arbiter"
+    ],
+    "capabilities": ["wwaw-mvp-0.3", "spec-7-adaptive-ui", "sly-data-compartment", "web-crypto-ecdsa-p256"]
+  }
+}

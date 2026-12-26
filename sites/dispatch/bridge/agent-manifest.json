@@ -1,0 +1,4 @@
+{
+  "networks": [{ "name": "wattmesh_dispatch" }],
+  "actions": { "version": 1, "module": "./bridge-actions.js" }
+}

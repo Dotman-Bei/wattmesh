@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "wattmesh_dispatch": {
+      "suncrest_solar_coop": "{{SOLAR_URL}}/suncrest_solar_coop",
+      "metro_ev_fleet": "{{EVFLEET_URL}}/metro_ev_fleet",
+      "cleargrid_arbiter": "{{ARBITER_URL}}/cleargrid_arbiter"
+    }
+  }
+}
