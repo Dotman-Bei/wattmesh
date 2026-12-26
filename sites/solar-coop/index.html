@@ -8,18 +8,47 @@
     <link rel="stylesheet" href="./tokens.css">
   </head>
   <body data-wattmesh-origin="solar-coop">
-    <main id="peer-root">
-      <h1>Suncrest Solar Co-op</h1>
-      <p>Community rooftop PV and stationary battery storage cooperative peer origin for WattMesh.</p>
-      <section id="agent-app" aria-label="Suncrest Solar Co-op Agent">
-        <div data-ns-slot="header"></div>
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
-        <div data-ns-slot="settings"></div>
-      </section>
+    <div class="wm-ribbon">
+      <span class="wm-ribbon-badge">PEER 01</span>
+      <span>SUNCREST SOLAR CO-OP · WWAW MVP 0.3 ACTION BRIDGE</span>
+    </div>
+    <main id="peer-root" class="wm-peer-shell">
+      <header class="wm-peer-header">
+        <div>
+          <div class="wm-bracket">[NETWORK: suncrest_solar_coop]</div>
+          <h1 class="wm-peer-title">Suncrest Solar Co-op</h1>
+        </div>
+        <a id="back-dispatch" class="wm-btn wm-btn-secondary" href="https://wattmesh.pages.dev">← WattMesh Dispatch</a>
+      </header>
+      <div class="wm-peer-grid">
+        <section class="wm-notch-card wm-peer-card" aria-label="Peer Capability Summary">
+          <div class="wm-bracket">[SEALED SUPPLY CAPABILITY]</div>
+          <p>Community rooftop PV and stationary battery cooperative quoting public peak-shaving capacity via cross-origin action bridge.</p>
+          <ul class="wm-peer-kv">
+            <li><span>Bridge Action</span><strong>get_solar_supply_offer (read)</strong></li>
+            <li><span>Caller Origins</span><strong>["*"]</strong></li>
+            <li><span>Isolated sly_data</span><strong>member_reserve_cents_kwh</strong></li>
+            <li><span>Upstream Allow-List</span><strong>["sealed_audit_digest"]</strong></li>
+          </ul>
+        </section>
+        <section id="agent-app" aria-label="Suncrest Solar Co-op Agent">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+          <div data-ns-slot="settings"></div>
+        </section>
+      </div>
     </main>
     <script type="module">
       import { boot } from "./runtime/index.js";
+      try {
+        const res = await fetch("./origins.json");
+        if (res.ok) {
+          const o = await res.json();
+          const link = document.getElementById("back-dispatch");
+          if (link && o.dispatch) link.setAttribute("href", o.dispatch);
+        }
+      } catch {}
       const siteBase = new URL("./", import.meta.url).href;
       await boot("#agent-app", {
         originUrl: siteBase,

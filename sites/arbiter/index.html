@@ -8,18 +8,47 @@
     <link rel="stylesheet" href="./tokens.css">
   </head>
   <body data-wattmesh-origin="arbiter">
-    <main id="peer-root">
-      <h1>ClearGrid Trusted Arbiter</h1>
-      <p>Deterministic sealed-bid Pareto clearing arbiter and CORS MCP endpoint for WattMesh.</p>
-      <section id="agent-app" aria-label="ClearGrid Trusted Arbiter Agent">
-        <div data-ns-slot="header"></div>
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
-        <div data-ns-slot="settings"></div>
-      </section>
+    <div class="wm-ribbon">
+      <span class="wm-ribbon-badge">PEER 03</span>
+      <span>CLEARGRID ARBITER · STATELESS CORS MCP + PARETO CLEARING</span>
+    </div>
+    <main id="peer-root" class="wm-peer-shell">
+      <header class="wm-peer-header">
+        <div>
+          <div class="wm-bracket">[NETWORK: cleargrid_arbiter]</div>
+          <h1 class="wm-peer-title">ClearGrid Trusted Arbiter</h1>
+        </div>
+        <a id="back-dispatch" class="wm-btn wm-btn-secondary" href="https://wattmesh.pages.dev">← WattMesh Dispatch</a>
+      </header>
+      <div class="wm-peer-grid">
+        <section class="wm-notch-card wm-peer-card" aria-label="Peer Capability Summary">
+          <div class="wm-bracket">[DETERMINISTIC PARETO + MCP WORKER]</div>
+          <p>Computes non-dominated Solar + V2G clearing splits and cryptographically verifies ECDSA P-256 receipts over public offer envelopes only.</p>
+          <ul class="wm-peer-kv">
+            <li><span>Bridge Action</span><strong>evaluate_sealed_clearing (read)</strong></li>
+            <li><span>MCP Tools</span><strong>clear_sealed_pareto_bids, verify_dispatch_receipt, estimate_diesel_offset</strong></li>
+            <li><span>Private Fields Accepted</span><strong>None (0 sly_data inputs)</strong></li>
+            <li><span>Upstream Allow-List</span><strong>clearing_receipt_id, clearing_hash_sha256, sealed_audit_digest</strong></li>
+          </ul>
+        </section>
+        <section id="agent-app" aria-label="ClearGrid Trusted Arbiter Agent">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+          <div data-ns-slot="settings"></div>
+        </section>
+      </div>
     </main>
     <script type="module">
       import { boot } from "./runtime/index.js";
+      try {
+        const res = await fetch("./origins.json");
+        if (res.ok) {
+          const o = await res.json();
+          const link = document.getElementById("back-dispatch");
+          if (link && o.dispatch) link.setAttribute("href", o.dispatch);
+        }
+      } catch {}
       const siteBase = new URL("./", import.meta.url).href;
       await boot("#agent-app", {
         originUrl: siteBase,

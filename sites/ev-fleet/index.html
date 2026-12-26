@@ -8,18 +8,47 @@
     <link rel="stylesheet" href="./tokens.css">
   </head>
   <body data-wattmesh-origin="ev-fleet">
-    <main id="peer-root">
-      <h1>Metro EV Fleet Depot</h1>
-      <p>Bidirectional V2G electric bus and delivery fleet peer origin for WattMesh.</p>
-      <section id="agent-app" aria-label="Metro EV Fleet Depot Agent">
-        <div data-ns-slot="header"></div>
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
-        <div data-ns-slot="settings"></div>
-      </section>
+    <div class="wm-ribbon">
+      <span class="wm-ribbon-badge">PEER 02</span>
+      <span>METRO EV FLEET DEPOT · BIDIRECTIONAL V2G BRIDGE</span>
+    </div>
+    <main id="peer-root" class="wm-peer-shell">
+      <header class="wm-peer-header">
+        <div>
+          <div class="wm-bracket">[NETWORK: metro_ev_fleet]</div>
+          <h1 class="wm-peer-title">Metro EV Fleet Depot</h1>
+        </div>
+        <a id="back-dispatch" class="wm-btn wm-btn-secondary" href="https://wattmesh.pages.dev">← WattMesh Dispatch</a>
+      </header>
+      <div class="wm-peer-grid">
+        <section class="wm-notch-card wm-peer-card" aria-label="Peer Capability Summary">
+          <div class="wm-bracket">[SEALED V2G DISCHARGE CAPABILITY]</div>
+          <p>Electric transit bus and delivery depot quoting bidirectional V2G discharge windows without revealing private vehicle routes or battery floors.</p>
+          <ul class="wm-peer-kv">
+            <li><span>Bridge Action</span><strong>get_v2g_discharge_offer (read)</strong></li>
+            <li><span>Caller Origins</span><strong>["*"]</strong></li>
+            <li><span>Isolated sly_data</span><strong>route_schedule_ids, min_soc_floor_pct</strong></li>
+            <li><span>Upstream Allow-List</span><strong>["sealed_audit_digest"]</strong></li>
+          </ul>
+        </section>
+        <section id="agent-app" aria-label="Metro EV Fleet Depot Agent">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+          <div data-ns-slot="settings"></div>
+        </section>
+      </div>
     </main>
     <script type="module">
       import { boot } from "./runtime/index.js";
+      try {
+        const res = await fetch("./origins.json");
+        if (res.ok) {
+          const o = await res.json();
+          const link = document.getElementById("back-dispatch");
+          if (link && o.dispatch) link.setAttribute("href", o.dispatch);
+        }
+      } catch {}
       const siteBase = new URL("./", import.meta.url).href;
       await boot("#agent-app", {
         originUrl: siteBase,
