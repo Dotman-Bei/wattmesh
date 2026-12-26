@@ -790,11 +790,65 @@
       "status": "pending"
     },
     {
+      "id": "conformance-and-deploy:1.5",
+      "subsystem": "conformance-and-deploy",
+      "title": "Switch dispatch to Cognizant reference driver mode and fix negotiate-mode contrast",
+      "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
+      "depends_on": [
+        "frontend-ui:6",
+        "conformance-and-deploy:1"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": [
+          "sites/dispatch/index.html",
+          "sites/dispatch/console.html",
+          "sites/dispatch/ui/workbench.js",
+          "sites/shared/tokens.css",
+          "sites/dispatch/styles.css",
+          "docs/design/build/dispatch-landing-desktop.png",
+          "docs/design/build/dispatch-landing-mobile.png",
+          "docs/design/build/dispatch-negotiate-desktop.png",
+          "docs/design/build/dispatch-console-desktop.png",
+          "docs/design/build/dispatch-console-mobile.png",
+          "docs/design/build/solar-coop-desktop.png",
+          "docs/design/build/ev-fleet-desktop.png",
+          "docs/design/build/arbiter-desktop.png"
+        ],
+        "test": [
+          "tests/dispatch-site.test.mjs",
+          "tests/frontend-workbench.test.mjs",
+          "tests/frontend-dispatch-pages.test.mjs"
+        ]
+      },
+      "provides": [
+        "dispatch reference-mode driver readiness and negotiate-mode contrast fix"
+      ],
+      "requires": [
+        "sites/dispatch/index.html (Spade landing + embedded arena)",
+        "sites/dispatch/console.html (Spade full workbench)",
+        "mountWattMeshWorkbench(options) -> Promise<MountedWorkbench>",
+        "sites/dispatch/styles.css",
+        "sites/shared/tokens.css",
+        "scripts/verify-ui-visuals.mjs"
+      ],
+      "gate": {
+        "run": "npm run assemble:local; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/dispatch-site.test.mjs tests/frontend-workbench.test.mjs tests/frontend-dispatch-pages.test.mjs tests/visual-verification.test.mjs",
+        "expect": "# pass 16"
+      },
+      "commit": "fix(dispatch): use Cognizant reference driver mode and fix negotiate-mode contrast",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
       "id": "conformance-and-deploy:2",
       "subsystem": "conformance-and-deploy",
       "title": "Build `scripts/run-conformance.mjs` (Cognizant `check_site.mjs` fetcher + Windows compatibility probe)",
       "plan": "docs/build/plans/2026-12-25-conformance-and-deploy.md",
       "depends_on": [
+        "conformance-and-deploy:1.5",
         "conformance-and-deploy:1",
         "agentic-sites:2",
         "agentic-sites:7"

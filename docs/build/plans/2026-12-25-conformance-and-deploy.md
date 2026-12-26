@@ -319,13 +319,210 @@
 
 ---
 
+### Task 1.5: Switch dispatch to Cognizant reference driver mode and fix negotiate-mode contrast
+
+**Files:**
+- Modify: `sites/dispatch/index.html`
+- Modify: `sites/dispatch/console.html`
+- Modify: `sites/dispatch/ui/workbench.js`
+- Modify: `sites/shared/tokens.css`
+- Modify: `sites/dispatch/styles.css`
+- Modify: `docs/design/build/dispatch-landing-desktop.png`
+- Modify: `docs/design/build/dispatch-landing-mobile.png`
+- Modify: `docs/design/build/dispatch-negotiate-desktop.png`
+- Modify: `docs/design/build/dispatch-console-desktop.png`
+- Modify: `docs/design/build/dispatch-console-mobile.png`
+- Modify: `docs/design/build/solar-coop-desktop.png`
+- Modify: `docs/design/build/ev-fleet-desktop.png`
+- Modify: `docs/design/build/arbiter-desktop.png`
+- Test: `tests/dispatch-site.test.mjs`
+- Test: `tests/frontend-workbench.test.mjs`
+- Test: `tests/frontend-dispatch-pages.test.mjs`
+
+**Depends on:** frontend-ui:6, Task 1
+**Effort:** medium
+**Provides:** `dispatch reference-mode driver readiness and negotiate-mode contrast fix`
+**Requires:** `sites/dispatch/index.html (Spade landing + embedded arena)`, `sites/dispatch/console.html (Spade full workbench)`, `mountWattMeshWorkbench(options) -> Promise<MountedWorkbench>`, `sites/dispatch/styles.css`, `sites/shared/tokens.css`, `scripts/verify-ui-visuals.mjs`
+
+- [ ] **Step 1: Update unit tests to assert reference driver mode (no `data-agent-check="start"`) and negotiate-mode daylight contrast**
+      1. In `tests/dispatch-site.test.mjs`, replace the final test block (`test("dispatch index.html and console.html include agent-manifest link, light-DOM #agent-app, and safe data-agent-check start label", ...)`) with:
+      ```js
+      test("dispatch index.html and console.html include agent-manifest link, light-DOM #agent-app, reference driver mode, and safe #btn-analyze-peak label", () => {
+        const idx = fs.readFileSync("sites/dispatch/index.html", "utf8");
+        const con = fs.readFileSync("sites/dispatch/console.html", "utf8");
+        for (const html of [idx, con]) {
+          assert.match(html, /<link rel="agent-manifest" href="\/agent-manifest\.json">/);
+          assert.match(html, /id="agent-app"/);
+          assert.match(html, /id="btn-analyze-peak"[^>]*>Analyze Peak Window<\/button>/);
+          assert.equal(html.includes('data-agent-check="start"'), false);
+          assert.equal(/id="btn-analyze-peak"[^>]*>(?:[^<]*)(sign in|log in|connect with|pay|buy|checkout|delete|remove)/i.test(html), false);
+        }
+      });
+      ```
+      2. In `tests/frontend-workbench.test.mjs`, update the first three tests so `#btn-analyze-peak` is queried by `id` (without `data-agent-check="start"`), and append a 6th test asserting negotiate-mode CSS contrast rules:
+      ```js
+      test("workbench.js never uses innerHTML or data-agent-check=start and styles.css implements Spade landing + arena layout rules", () => {
+        const js = fs.readFileSync("sites/dispatch/ui/workbench.js", "utf8");
+        const css = fs.readFileSync("sites/dispatch/styles.css", "utf8");
+        assert.equal(/innerHTML/.test(js), false);
+        assert.equal(/data-agent-check/.test(js), false);
+        assert.match(css, /\.wm-nav/);
+        assert.match(css, /\.wm-hero/);
+        assert.match(css, /\.wm-arena-frame/);
+        assert.match(css, /\.wm-audit-console/);
+        assert.match(css, /\.wm-receipt-card/);
+      });
+
+      test("mountWattMeshWorkbench loads Austin telemetry in calm monitor mode with #btn-analyze-peak trigger", async () => {
+        const doc = createStubDocument();
+        const mounted = await mountWattMeshWorkbench({
+          doc: /** @type {unknown} */ (doc),
+          mountEl: /** @type {unknown} */ (doc.mount),
+          rootEl: /** @type {unknown} */ (doc.body),
+          fetchImpl: mockFetch,
+          bootRuntime: false,
+        });
+        assert.equal(mounted.controller.getState().mode, "monitor");
+        assert.equal(doc.body.getAttribute("data-wwaw-mode"), "monitor");
+        const startBtn = doc.mount.queryAll((n) => n.id === "btn-analyze-peak")[0];
+        assert.ok(startBtn);
+        assert.equal(startBtn.getAttribute("data-agent-check"), null);
+        assert.equal(startBtn.textContent, "Analyze Peak Window");
+      });
+
+      test("clicking Analyze Peak Window morphs monitor -> negotiate and renders 0-leak sly_data disclosure", async () => {
+        const doc = createStubDocument();
+        const mounted = await mountWattMeshWorkbench({
+          doc: /** @type {unknown} */ (doc),
+          mountEl: /** @type {unknown} */ (doc.mount),
+          rootEl: /** @type {unknown} */ (doc.body),
+          fetchImpl: mockFetch,
+          bootRuntime: false,
+        });
+        const startBtn = doc.mount.queryAll((n) => n.id === "btn-analyze-peak")[0];
+        startBtn.dispatchEvent({ type: "click" });
+        assert.equal(mounted.controller.getState().mode, "negotiate");
+        assert.equal(doc.body.getAttribute("data-wwaw-mode"), "negotiate");
+        const fullText = doc.mount.allText();
+        assert.ok(fullText.includes("0 PRIVATE FIELDS LEAKED"));
+        assert.ok(fullText.includes(PRIVACY_DISCLOSURE_TEXT));
+      });
+      ```
+      Append after the 5th test in `tests/frontend-workbench.test.mjs`:
+      ```js
+      test("negotiate-mode CSS preserves dark #090F05 ink on .wm-nav .wm-btn-secondary and .wm-origin-card", () => {
+        const tokens = fs.readFileSync("sites/shared/tokens.css", "utf8");
+        const styles = fs.readFileSync("sites/dispatch/styles.css", "utf8");
+        assert.equal(/\[data-wwaw-mode="negotiate"\]\s+\.wm-btn-secondary\b/.test(tokens), false);
+        assert.match(tokens, /\[data-wwaw-mode="negotiate"\]\s+\.wm-arena-frame\s+\.wm-btn-secondary/);
+        assert.match(styles, /\[data-wwaw-mode="negotiate"\]\s+\.wm-nav\s+\.wm-btn-secondary[\s\S]*?color:\s*(var\(--wm-text\)|#090F05)/i);
+        assert.match(styles, /\[data-wwaw-mode="negotiate"\]\s+\.wm-origin-card[\s\S]*?color:\s*(var\(--wm-text\)|#090F05)/i);
+      });
+      ```
+      3. In `tests/frontend-dispatch-pages.test.mjs`, replace the 3rd test block with:
+      ```js
+      test("dispatch HTML pages use Cognizant reference driver mode, keep safe Analyze Peak Window button, and contain zero reference brand leakage", () => {
+        for (const file of ["sites/dispatch/index.html", "sites/dispatch/console.html"]) {
+          const html = fs.readFileSync(file, "utf8");
+          assert.equal(html.includes('data-agent-check="start"'), false, `${file} must not emit data-agent-check="start"`);
+          assert.match(html, /id="btn-analyze-peak"[^>]*>Analyze Peak Window<\/button>/);
+          assert.equal(/id="btn-analyze-peak"[^>]*>(?:[^<]*)(sign in|log in|connect with|pay|buy|checkout|delete|remove)/i.test(html), false);
+          assert.equal(/\bSpade\b/i.test(html), false, `Found reference brand name in ${file}`);
+        }
+      });
+      ```
+- [ ] **Step 2: Run to confirm the updated tests fail before implementation**
+      Run: `node --test --test-reporter=tap tests/dispatch-site.test.mjs tests/frontend-workbench.test.mjs tests/frontend-dispatch-pages.test.mjs`
+      Expected: # fail 5
+- [ ] **Step 3: Remove `data-agent-check="start"` and fix negotiate-mode contrast**
+      1. In `sites/dispatch/index.html`, change the `#btn-analyze-peak` button inside `#microgrid-workbench` from:
+      ```html
+              <button type="button" id="btn-analyze-peak" class="wm-btn wm-btn-primary" data-agent-check="start">Analyze Peak Window</button>
+      ```
+      to:
+      ```html
+              <button type="button" id="btn-analyze-peak" class="wm-btn wm-btn-primary">Analyze Peak Window</button>
+      ```
+      2. In `sites/dispatch/console.html`, change the `#btn-analyze-peak` button inside `#microgrid-workbench` from:
+      ```html
+            <button type="button" id="btn-analyze-peak" class="wm-btn wm-btn-primary" data-agent-check="start">Analyze Peak Window</button>
+      ```
+      to:
+      ```html
+            <button type="button" id="btn-analyze-peak" class="wm-btn wm-btn-primary">Analyze Peak Window</button>
+      ```
+      3. In `sites/dispatch/ui/workbench.js`, remove the line `startBtn.setAttribute("data-agent-check", "start");` inside `mountWattMeshWorkbench` (keeping `startBtn.id = "btn-analyze-peak";`, `startBtn.setAttribute("type", "button");`, and label `"Analyze Peak Window"`).
+      4. In `sites/shared/tokens.css`, scope the negotiate/settled `.wm-btn-secondary` dark-surface rule to `.wm-arena-frame` so daylight controls outside the arena keep `#090F05` ink:
+      ```css
+      [data-wwaw-mode="negotiate"] .wm-arena-frame .wm-btn-secondary,
+      [data-wwaw-mode="settled"] .wm-arena-frame .wm-btn-secondary {
+        background: transparent;
+        color: var(--wm-forest-text);
+        border-color: var(--wm-forest-border);
+      }
+      ```
+      5. In `sites/dispatch/styles.css`, add explicit daylight-surface contrast locks under `.wm-nav` and `.wm-origin-card` so `.wm-nav .wm-btn-secondary`, `.wm-origin-card`, and daylight `.wm-bracket` labels keep `#090F05` / `#4A5B38` ink on white/sage surfaces when `body[data-wwaw-mode="negotiate"]` or `settled` is active:
+      ```css
+      [data-wwaw-mode="negotiate"] .wm-nav .wm-btn-secondary,
+      [data-wwaw-mode="settled"] .wm-nav .wm-btn-secondary {
+        background: var(--wm-surface-subtle);
+        color: #090F05;
+        border-color: var(--wm-border);
+      }
+      ```
+      and update `.wm-origin-card` + daylight negotiate overrides:
+      ```css
+      .wm-origin-card {
+        padding: 18px;
+        background: var(--wm-canvas);
+        color: #090F05;
+        border-color: var(--wm-border);
+      }
+
+      [data-wwaw-mode="negotiate"] .wm-origin-card,
+      [data-wwaw-mode="settled"] .wm-origin-card {
+        background: var(--wm-canvas);
+        color: #090F05;
+        border-color: var(--wm-border);
+      }
+
+      [data-wwaw-mode="negotiate"] .wm-origin-card::before,
+      [data-wwaw-mode="negotiate"] .wm-origin-card::after,
+      [data-wwaw-mode="settled"] .wm-origin-card::before,
+      [data-wwaw-mode="settled"] .wm-origin-card::after {
+        border-color: var(--wm-border-strong);
+      }
+
+      [data-wwaw-mode="negotiate"] .wm-origin-card .wm-bracket,
+      [data-wwaw-mode="settled"] .wm-origin-card .wm-bracket,
+      [data-wwaw-mode="negotiate"] .wm-arch-copy .wm-bracket,
+      [data-wwaw-mode="settled"] .wm-arch-copy .wm-bracket,
+      [data-wwaw-mode="negotiate"] .wm-runtime-dock .wm-bracket,
+      [data-wwaw-mode="settled"] .wm-runtime-dock .wm-bracket,
+      [data-wwaw-mode="negotiate"] .wm-nav .wm-bracket,
+      [data-wwaw-mode="settled"] .wm-nav .wm-bracket {
+        color: var(--wm-text-muted);
+      }
+      ```
+- [ ] **Step 4: Re-assemble `dist/`, typecheck, run dispatch/workbench tests, and refresh visual screenshots**
+      Run: `npm run assemble:local; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; npx tsc --noEmit; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node --test --test-reporter=tap tests/dispatch-site.test.mjs tests/frontend-workbench.test.mjs tests/frontend-dispatch-pages.test.mjs tests/visual-verification.test.mjs`
+      Expected: # pass 16
+- [ ] **Step 5: Commit (orchestrator-performed — executor skips this)**
+      The orchestrator re-runs the gate, scope-checks the worktree against `Files:`, reviews the
+      diff, and commits exactly those declared paths with the message below. Executors never touch
+      git write commands. This message is the single authored source for `manifest.json`'s `commit`
+      field — the two must match byte-for-byte.
+      Message: `fix(dispatch): use Cognizant reference driver mode and fix negotiate-mode contrast`
+
+---
+
 ### Task 2: Build `scripts/run-conformance.mjs` (Cognizant `check_site.mjs` fetcher + Windows compatibility probe)
 
 **Files:**
 - Create: `scripts/run-conformance.mjs`
 - Test: `tests/run-conformance.test.mjs`
 
-**Depends on:** Task 1, agentic-sites:2, agentic-sites:7
+**Depends on:** Task 1.5, Task 1, agentic-sites:2, agentic-sites:7
 **Effort:** high
 **Provides:** `ensureConformanceSuite(cacheRoot) -> Promise<string>`, `runSiteConformance(options) -> Promise<ConformanceRunResult>`
 **Requires:** `startLocalMesh(options) -> Promise<LocalMeshHandle>`, `vendor/wwaw-runtime (39 pinned files)`, `resolveOrigins(mode, env) -> ResolvedOrigins`
@@ -351,36 +548,37 @@
         assert.ok(fs.existsSync(path.join(".cache/agentic-web/skills/agentify-website/runtime/remote.js")));
       });
 
-      test("runSiteConformance --files-only passes cleanly on local WattMesh Dispatch origin", async () => {
+      test("runSiteConformance --files-only reports filesPassed === true on local WattMesh Dispatch origin", async () => {
         const mesh = await startLocalMesh({ ephemeralPorts: true });
         try {
           const res = await runSiteConformance({
             url: `${mesh.origins.dispatch}/`,
             filesOnly: true,
           });
-          assert.equal(res.exitCode, 0, `check_site --files-only failed:\n${res.stdout}\n${res.stderr}`);
-          assert.equal(res.passed, true);
+          assert.equal(res.filesPassed, true, `check_site --files-only failed:\n${res.stdout}\n${res.stderr}`);
+          assert.equal(
+            /** @type {{ page?: { not_run?: string } }} */ (res.reportJson)?.page?.not_run,
+            "files-only",
+          );
         } finally {
           await mesh.close();
         }
       });
 
-      test("runSiteConformance probes local browser check on current OS and reports structured diagnostics", async () => {
+      test("runSiteConformance passes local browser check with scriptedOnly: true on WattMesh Dispatch origin", async () => {
         const mesh = await startLocalMesh({ ephemeralPorts: true });
         try {
           const res = await runSiteConformance({
             url: `${mesh.origins.dispatch}/`,
             localSite: true,
-            filesOnly: false,
+            scriptedOnly: true,
           });
           assert.equal(typeof res.platform, "string");
           assert.equal(typeof res.exitCode, "number");
           assert.equal(typeof res.windowsFallbackRecommended, "boolean");
-          if (process.platform !== "win32") {
-            assert.equal(res.passed, true, res.stdout + "\n" + res.stderr);
-          } else {
-            assert.ok(res.passed || res.windowsFallbackRecommended, `Unexpected failure:\n${res.stdout}\n${res.stderr}`);
-          }
+          assert.equal(res.exitCode, 0, `check_site --local-site --scripted-only failed:\n${res.stdout}\n${res.stderr}`);
+          assert.equal(res.passed, true, `check_site --local-site --scripted-only failed:\n${res.stdout}\n${res.stderr}`);
+          assert.equal(res.filesPassed, true);
         } finally {
           await mesh.close();
         }
@@ -395,7 +593,7 @@
       // @ts-check
       import fs from "node:fs";
       import path from "node:path";
-      import { spawnSync } from "node:child_process";
+      import { spawn } from "node:child_process";
       import { fileURLToPath } from "node:url";
       import { resolveOrigins } from "./assemble-sites.mjs";
 
@@ -486,11 +684,76 @@
       }
 
       /**
+       * Run a Node child process asynchronously without blocking the event loop
+       * so in-process startLocalMesh servers stay responsive during conformance runs.
+       * @param {string[]} args
+       * @param {NodeJS.ProcessEnv} env
+       * @param {number} timeoutMs
+       * @returns {Promise<{ exitCode: number, stdout: string, stderr: string }>}
+       */
+      function spawnNodeAsync(args, env, timeoutMs) {
+        return new Promise((resolve) => {
+          const child = spawn(process.execPath, args, {
+            env,
+            stdio: ["ignore", "pipe", "pipe"],
+          });
+          let stdout = "";
+          let stderr = "";
+          let settled = false;
+
+          const finish = (/** @type {number} */ exitCode) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve({ exitCode, stdout, stderr });
+          };
+
+          child.stdout?.on("data", (chunk) => {
+            stdout += chunk.toString("utf8");
+          });
+          child.stderr?.on("data", (chunk) => {
+            stderr += chunk.toString("utf8");
+          });
+          child.on("error", (err) => {
+            stderr += `\n${err.message}`;
+            finish(1);
+          });
+          child.on("close", (code) => {
+            finish(typeof code === "number" ? code : 1);
+          });
+
+          const timer = setTimeout(() => {
+            stderr += `\nTimed out after ${timeoutMs}ms`;
+            child.kill();
+            finish(1);
+          }, timeoutMs);
+        });
+      }
+
+      /**
+       * Return true when reportJson.checks is non-empty and contains zero "fail" and zero "review" entries.
+       * Cognizant check_site.mjs --files-only intentionally exits 1 with page.not_run === "files-only".
+       * @param {unknown} reportJson
+       * @returns {boolean}
+       */
+      function computeFilesPassed(reportJson) {
+        if (!reportJson || typeof reportJson !== "object") return false;
+        const rec = /** @type {{ checks?: unknown }} */ (reportJson);
+        if (!Array.isArray(rec.checks) || rec.checks.length === 0) return false;
+        return rec.checks.every((entry) => {
+          if (!entry || typeof entry !== "object") return false;
+          const status = /** @type {{ status?: unknown }} */ (entry).status;
+          return status !== "fail" && status !== "review";
+        });
+      }
+
+      /**
        * @typedef {{
        *   url: string,
        *   platform: string,
        *   exitCode: number,
        *   passed: boolean,
+       *   filesPassed: boolean,
        *   windowsFallbackRecommended: boolean,
        *   stdout: string,
        *   stderr: string,
@@ -504,6 +767,7 @@
        *   url: string,
        *   filesOnly?: boolean,
        *   localSite?: boolean,
+       *   scriptedOnly?: boolean,
        *   showBrowser?: boolean,
        *   cacheRoot?: string,
        *   env?: Record<string, string | undefined>,
@@ -515,17 +779,14 @@
         const args = [checkScript, options.url, "--json"];
         if (options.filesOnly) args.push("--files-only");
         if (options.localSite) args.push("--local-site");
+        if (options.scriptedOnly) args.push("--scripted-only");
         if (options.showBrowser) args.push("--show-browser");
 
-        const child = spawnSync(process.execPath, args, {
-          encoding: "utf8",
-          timeout: 180000,
-          env: { ...process.env, ...(options.env ?? {}) },
-        });
-
-        const stdout = child.stdout || "";
-        const stderr = child.stderr || "";
-        const exitCode = typeof child.status === "number" ? child.status : 1;
+        const { exitCode, stdout, stderr } = await spawnNodeAsync(
+          args,
+          { ...process.env, ...(options.env ?? {}) },
+          180000,
+        );
 
         let reportJson = null;
         try {
@@ -535,6 +796,7 @@
         }
 
         const passed = exitCode === 0;
+        const filesPassed = computeFilesPassed(reportJson);
         const winPipeIssue =
           process.platform === "win32" &&
           !passed &&
@@ -545,6 +807,7 @@
           platform: process.platform,
           exitCode,
           passed,
+          filesPassed,
           windowsFallbackRecommended: winPipeIssue,
           stdout,
           stderr,
@@ -556,13 +819,14 @@
       if (isCli) {
         const filesOnly = process.argv.includes("--files-only");
         const localSite = process.argv.includes("--local-site") || process.argv.includes("--local");
+        const scriptedOnly = process.argv.includes("--scripted-only");
         const explicitUrl = process.argv.find((a) => /^https?:\/\//.test(a));
         const urlArg = explicitUrl ?? (localSite ? `${resolveOrigins("local").dispatch}/` : undefined);
         if (!urlArg) {
-          console.error("Usage: node scripts/run-conformance.mjs <URL> [--files-only] [--local-site]");
+          console.error("Usage: node scripts/run-conformance.mjs <URL> [--files-only] [--local-site] [--scripted-only]");
           process.exit(1);
         }
-        runSiteConformance({ url: urlArg, filesOnly, localSite })
+        runSiteConformance({ url: urlArg, filesOnly, localSite, scriptedOnly })
           .then((r) => {
             console.log(r.stdout || r.stderr);
             process.exit(r.exitCode);
@@ -828,52 +1092,55 @@ Resolved heading list (exact order, verbatim):
         try {
           for (const key of ["dispatch", "solarCoop", "evFleet", "arbiter"]) {
             const res = await runSiteConformance({ url: `${mesh.origins[key]}/`, filesOnly: true });
-            assert.equal(res.passed, true, `${key} failed --files-only:\n${res.stdout}\n${res.stderr}`);
+            assert.equal(res.filesPassed, true, `${key} failed --files-only:\n${res.stdout}\n${res.stderr}`);
           }
         } finally {
           await mesh.close();
         }
       });
 
-      test("primary dispatch origin passes local browser page check (or flags Windows CI fallback cleanly)", async () => {
+      test("primary dispatch origin passes local browser page check with scriptedOnly: true", async () => {
         const mesh = await startLocalMesh({ ephemeralPorts: true });
         try {
-          const res = await runSiteConformance({ url: `${mesh.origins.dispatch}/`, localSite: true });
-          if (process.platform === "win32" && res.windowsFallbackRecommended) {
-            assert.equal(res.windowsFallbackRecommended, true);
-          } else {
-            assert.equal(res.passed, true, `dispatch page check failed:\n${res.stdout}\n${res.stderr}`);
-          }
+          const res = await runSiteConformance({
+            url: `${mesh.origins.dispatch}/`,
+            localSite: true,
+            scriptedOnly: true,
+          });
+          assert.equal(res.exitCode, 0, `dispatch page check failed:\n${res.stdout}\n${res.stderr}`);
+          assert.equal(res.passed, true, `dispatch page check failed:\n${res.stdout}\n${res.stderr}`);
         } finally {
           await mesh.close();
         }
       });
 
-      test("solar-coop and ev-fleet peer origins pass local browser check (or flag Windows CI fallback)", async () => {
+      test("solar-coop and ev-fleet peer origins pass local browser check with scriptedOnly: true", async () => {
         const mesh = await startLocalMesh({ ephemeralPorts: true });
         try {
           for (const key of ["solarCoop", "evFleet"]) {
-            const res = await runSiteConformance({ url: `${mesh.origins[key]}/`, localSite: true });
-            if (process.platform === "win32" && res.windowsFallbackRecommended) {
-              assert.equal(res.windowsFallbackRecommended, true);
-            } else {
-              assert.equal(res.passed, true, `${key} page check failed:\n${res.stdout}\n${res.stderr}`);
-            }
+            const res = await runSiteConformance({
+              url: `${mesh.origins[key]}/`,
+              localSite: true,
+              scriptedOnly: true,
+            });
+            assert.equal(res.exitCode, 0, `${key} page check failed:\n${res.stdout}\n${res.stderr}`);
+            assert.equal(res.passed, true, `${key} page check failed:\n${res.stdout}\n${res.stderr}`);
           }
         } finally {
           await mesh.close();
         }
       });
 
-      test("arbiter origin passes local browser check with live local MCP server bound", async () => {
+      test("arbiter origin passes local browser check with live local MCP server bound and scriptedOnly: true", async () => {
         const mesh = await startLocalMesh({ ephemeralPorts: true });
         try {
-          const res = await runSiteConformance({ url: `${mesh.origins.arbiter}/`, localSite: true });
-          if (process.platform === "win32" && res.windowsFallbackRecommended) {
-            assert.equal(res.windowsFallbackRecommended, true);
-          } else {
-            assert.equal(res.passed, true, `arbiter page check failed:\n${res.stdout}\n${res.stderr}`);
-          }
+          const res = await runSiteConformance({
+            url: `${mesh.origins.arbiter}/`,
+            localSite: true,
+            scriptedOnly: true,
+          });
+          assert.equal(res.exitCode, 0, `arbiter page check failed:\n${res.stdout}\n${res.stderr}`);
+          assert.equal(res.passed, true, `arbiter page check failed:\n${res.stdout}\n${res.stderr}`);
         } finally {
           await mesh.close();
         }
