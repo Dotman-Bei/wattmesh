@@ -1,0 +1,62 @@
+{
+  "brand": "Suncrest Solar Co-op Agent",
+  "networks": [
+    {
+      "name": "suncrest_solar_coop",
+      "front_man": "solar_coop_coordinator",
+      "hocon": "./suncrest_solar_coop.network.json",
+      "description": "Community rooftop solar and stationary battery cooperative quoting sealed peak-shaving discharge envelopes from live Open-Meteo irradiance.",
+      "tags": ["agentified-website", "wattmesh", "solar-coop"],
+      "sample_queries": [
+        "Quote available rooftop solar and battery discharge for Austin at 17:00.",
+        "What clean kW capacity can Suncrest Solar Co-op supply for a 100 kW peak?",
+        "Share your public sealed offer envelope without exposing member reserve prices."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Standalone peer origin exposing read-only sealed solar supply quotes via action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "suncrest_solar_coop",
+    "front_man": "solar_coop_coordinator",
+    "available": false,
+    "reason": "Static peer origin; exposes bridge read actions to calling agentic websites."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "suncrest_solar_coop",
+        "front_man": "solar_coop_coordinator",
+        "aliases": ["suncrest_solar_coop", "solar_coop_coordinator"],
+        "url": "suncrest_solar_coop"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_solar_supply_offer"]
+  }
+}

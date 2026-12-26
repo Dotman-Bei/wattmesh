@@ -1,0 +1,21 @@
+{
+  "name": "Suncrest Solar Co-op",
+  "description": "WWAW MVP 0.3 peer agent quoting community rooftop solar and battery storage peak discharge offers.",
+  "url": "{{SOLAR_URL}}",
+  "version": "1.0.0",
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "skills": [
+    {
+      "id": "get_solar_supply_offer",
+      "name": "Quote Sealed Solar-Battery Discharge",
+      "description": "Returns public kW headroom, ask c/kWh, carbon intensity, and SHA-256 reserve commitment."
+    }
+  ],
+  "agentFacts": {
+    "id": "did:web:wattmesh:suncrest-solar-coop",
+    "handle": "@wattmesh/suncrest-solar-coop",
+    "owner": "WattMesh Open Agentic Web Challenge",
+    "endpoint": "{{SOLAR_URL}}/suncrest_solar_coop",
+    "capabilities": ["wwaw-mvp-0.3", "action-bridge-read", "sly-data-compartment"]
+  }
+}

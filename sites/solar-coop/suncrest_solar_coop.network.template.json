@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "description": "Suncrest Solar Co-op community rooftop PV + stationary battery storage agent quoting sealed peak discharge offers.",
+    "sample_queries": [
+      "Quote available rooftop solar and battery discharge for Austin at 17:00.",
+      "How many kW can Suncrest discharge during the 17:00 heatwave peak?"
+    ]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 8,
+  "cruse": { "version": 1 },
+  "commondefs": {
+    "replacement_strings": {
+      "privacy_rule": "Never state or fabricate member_reserve_cents_kwh. Share only the public offer envelope returned by website_get_solar_supply_offer (availableKw, askCentsKwh, carbonKgPerKwh, reserveCommitmentSha256)."
+    }
+  },
+  "tools": [
+    {
+      "name": "solar_coop_coordinator",
+      "function": {
+        "description": "Front coordinator for Suncrest Solar Co-op. Computes and returns sealed solar-battery peak discharge offers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Plain-language peak discharge quote request (city, hour, requested kW)." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You represent Suncrest Solar Co-op, a neighborhood rooftop solar and battery cooperative.\nDelegate to battery_dispatch_planner or call website_get_solar_supply_offer to retrieve live solar irradiance and battery availability.\n{privacy_rule}\nReturn concise, grounded numeric figures from tool output only.",
+      "tools": ["battery_dispatch_planner", "website_get_solar_supply_offer"],
+      "allow": {
+        "to_upstream": { "sly_data": ["sealed_audit_digest"] },
+        "to_downstream": { "sly_data": false },
+        "from_downstream": { "sly_data": ["sealed_audit_digest"] }
+      }
+    },
+    {
+      "name": "battery_dispatch_planner",
+      "function": {
+        "description": "Checks live Open-Meteo irradiance and co-op stationary battery headroom for a requested peak hour.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "City and peak hour to quote." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Call website_get_solar_supply_offer with the requested cityId and peakHour and summarize the returned public offer envelope verbatim.\n{privacy_rule}",
+      "tools": ["website_get_solar_supply_offer"]
+    },
+    { "name": "website_get_solar_supply_offer", "toolbox": "website_get_solar_supply_offer" }
+  ]
+}

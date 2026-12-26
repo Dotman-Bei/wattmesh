@@ -1,0 +1,4 @@
+{
+  "networks": [{ "name": "suncrest_solar_coop" }],
+  "actions": { "version": 1, "module": "./bridge-actions.js" }
+}
