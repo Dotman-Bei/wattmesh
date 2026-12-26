@@ -116,14 +116,14 @@ Export: 1080p h264 + 48 kHz AAC, `exports/demo-final.mp4`. Mechanics: `reference
 
 | field | value |
 |---|---|
-| Upload target + account | YouTube Studio — user signed-in YouTube channel (verified at Stage 8) |
+| Upload target + account | YouTube Studio — Emmanuel Bamigboye (@Heisbei_) |
 | Title | WattMesh — 4-Origin Open Agentic Web Microgrid & Sealed-Bid Pareto Arena |
 | Description | WattMesh is a 4-origin Open Agentic Web (WWAW MVP Profile 0.3) community microgrid and V2G peak-shaving clearinghouse built for the Cognizant Open Agentic Web Challenge. Live primary site: https://wattmesh.pages.dev/ · Companion peers: https://wattmesh-solar.pages.dev/ , https://wattmesh-evfleet.pages.dev/ , https://wattmesh-arbiter.pages.dev/ · Stateless CORS MCP Worker: https://wattmesh-mcp.wattmesh.workers.dev/mcp · Reusable Apache-2.0 OSS toolkit (`packages/wwaw-adaptive-arbiter`: `wwaw-morph.js` + `wwaw-sealed-arbiter.js`): https://github.com/Dotman-Bei/wattmesh . Disclosures: Live Open-Meteo Austin forecast data with deterministic offline fixture fallback and modeled feeder/peer envelopes; synthetic voice: Kokoro ONNX (`af_heart`); sped-up footage: none; music attribution: none (music off). |
 | Tags | OpenAgenticWeb, WattMesh, Microgrid, V2G, MultiAgent, Pareto, WebCrypto, MCP |
 | Disclosures | Live Open-Meteo Austin weather data with deterministic feeder/peer offer envelopes; synthetic voice: Kokoro ONNX (af_heart); sped-up footage: none; real headless Chromium browser footage only |
 | Visibility | public |
-| URL | TBD |
-| Verified logged-out | TBD |
+| URL | https://youtu.be/9WWlDtJlJVM |
+| Verified logged-out | 2026-12-26 |
 | Resolves | submission-draft demo video URL |
 
 ## 8 — Status ledger
@@ -141,3 +141,5 @@ Export: 1080p h264 + 48 kHz AAC, `exports/demo-final.mp4`. Mechanics: `reference
 | 2026-12-26 | assembled | demo-studio |
 | 2026-12-26 | finished (I=-14.6 LUFS) | demo-studio |
 | 2026-12-26 | QC passed [residuals: S1 first ~0.7s shows S0 title card while live HTTPS navigation completes] | demo-studio |
+| 2026-12-26 | watched | user |
+| 2026-12-26 | uploaded (https://youtu.be/9WWlDtJlJVM) | demo-studio |

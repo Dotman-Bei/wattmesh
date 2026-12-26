@@ -5,7 +5,7 @@
 
 ## Demo
 
-- **Demo Video (< 2:00 browser footage):** `TBD-post-build:demo-video-youtube-url`
+- **Demo Video (< 2:00 browser footage):** https://youtu.be/9WWlDtJlJVM
 - **Primary Open Agentic Website (`WattMesh Dispatch`):** `TBD-post-build:dispatch-pages-url`
 - **Companion Peer 1 (`Suncrest Solar Co-op`):** `TBD-post-build:solar-coop-pages-url`
 - **Companion Peer 2 (`Metro EV Fleet Depot`):** `TBD-post-build:ev-fleet-pages-url`

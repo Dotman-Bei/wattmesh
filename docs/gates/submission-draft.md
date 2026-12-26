@@ -29,7 +29,7 @@
 - **Reusable Apache-2.0 OSS Community Toolkit (`packages/wwaw-adaptive-arbiter`):** `TBD-post-build:oss-toolkit-url`
 
 ### 5. Demo Video (YouTube, Public, Strictly `< 2:00`, Real Browser Footage)
-- **YouTube URL:** `TBD-post-build:demo-video-youtube-url`
+- **YouTube URL:** https://youtu.be/9WWlDtJlJVM (`https://www.youtube.com/watch?v=9WWlDtJlJVM`)
 - *(Note: Must show real browser footage of WattMesh running live; no AI-generated video imagery; English captions and clear narration permitted per Official Rules §4 & Dec 17 FAQ `48335`.)*
 
 ### 6. Screenshots (≥ 1 Required)
