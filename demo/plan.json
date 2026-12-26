@@ -1,0 +1,99 @@
+{
+  "title": "WattMesh",
+  "baseUrl": "https://wattmesh.pages.dev/",
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "layout": "framed",
+  "targetSeconds": 104,
+  "disclosures": [
+    "Live Open-Meteo Austin weather data with deterministic feeder/peer offer envelopes",
+    "synthetic voice: Kokoro ONNX (af_heart)",
+    "sped-up footage: none",
+    "real headless Chromium browser footage only"
+  ],
+  "scenes": [
+    {
+      "id": "s0",
+      "title": "WattMesh — 4-Origin Open Agentic Web",
+      "minSeconds": 6,
+      "retakes": 1,
+      "sentences": [
+        "WattMesh clears neighborhood grid peaks across four independent origins without diesel."
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "Calm Keyless Austin Microgrid Monitor",
+      "minSeconds": 12,
+      "retakes": 3,
+      "sentences": [
+        "WattMesh opens keyless with zero login wall, zero chatbox, and live Open-Meteo Austin telemetry.",
+        "Utilities keep their price ceiling private inside browser-local sly-data."
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Spec §7 Non-Chatbot Physical Morph",
+      "minSeconds": 14,
+      "retakes": 3,
+      "sentences": [
+        "Watch what happens when we click the 5 PM peak bar and Zero Diesel.",
+        "Without any chat prompt, Spec Section 7 morphs the page into a Sealed-Bid Arena."
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "3 Live Peers, CRUSE Pareto & sly_data Audit",
+      "minSeconds": 18,
+      "retakes": 3,
+      "sentences": [
+        "Three live peers quote clean power: Suncrest Solar, Metro EV Fleet, and ClearGrid Arbiter.",
+        "The interactive CRUSE Pareto chart balances clearing price against diesel carbon avoided.",
+        "Alongside it, the sly-data Audit Drawer proves zero private fields leaked."
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Real P4 Browser Confirmation Modal",
+      "minSeconds": 13,
+      "retakes": 3,
+      "sentences": [
+        "Clicking Settle Peak Dispatch triggers a real P4 browser confirmation modal for irreversible actions.",
+        "Declining mutates nothing, while confirming locks the clean Solar and V2G schedule."
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Web Crypto ECDSA P-256 Receipt Verified",
+      "minSeconds": 10,
+      "retakes": 3,
+      "sentences": [
+        "WattMesh signs a Web Crypto ECDSA P-256 and SHA-256 settlement receipt.",
+        "Clicking Verify Signature validates the clean dispatch receipt live."
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "Full Console, BYOK Dock & Apache-2.0 Toolkit",
+      "minSeconds": 17,
+      "retakes": 3,
+      "sentences": [
+        "The full console pairs the arena with light-DOM BYOK for Otari and OpenRouter.",
+        "Our Apache 2.0 toolkit shares reusable morph and sealed-arbiter modules.",
+        "All four origins pass Stage 1 checks, plus twenty-three live Gemini calls."
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "Try WattMesh Live on the Open Web",
+      "minSeconds": 5,
+      "retakes": 1,
+      "sentences": [
+        "Try WattMesh live and build self-adapting pages on the Open Web."
+      ]
+    }
+  ],
+  "generatedFrom": "docs/demo/2026-12-26-demo-script.md@sha256:7e9567bbe91b72ee6114dc9d005a4a145bc361fa656b47582c7d9bbe4ef5acd7"
+}

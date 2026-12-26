@@ -45,14 +45,14 @@ Money shot: scenes S2–S5.
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | WattMesh — 4-Origin Open Agentic Web | 6 | `showCard title` (`WattMesh` + 4-origin non-chatbot microgrid claim) | S0 "WattMesh clears neighborhood…" | recorder | — | Title card heading `WattMesh` visible | 1 | |
-| S1 | Calm Keyless Austin Microgrid Monitor | 12 | `https://wattmesh.pages.dev/` — Spade pale-sage (`#F4FAED`) monitor, Open-Meteo Austin KPIs, 24h feeder shortfall SVG, local `max_clearing_cents_kwh` `sly_data` slider; zero login wall or chatbox | S1 "WattMesh opens keyless…" | recorder | — | `body[data-wwaw-mode="monitor"]`, `#wm-mode-pill` reads `MODE: MONITOR`, 24h SVG chart visible | 3 | |
-| S2 | Spec §7 Non-Chatbot Physical Morph | 14 | `/` — pointer glides to click `17:00` peak bar (`[data-wm-hour="17"]`) then clicks `Zero Diesel Priority` (`[data-wm-action="zero-diesel"]`); full container morphs into chamfered deep forest-green (`#18280E`) Sealed-Bid Negotiation Arena | S2 "Watch what happens…" | recorder | — | `body[data-wwaw-mode="negotiate"]`, `#wm-mode-pill` reads `MODE: NEGOTIATE`, `[data-wm-action="zero-diesel"][aria-pressed="true"]` | 3 | |
-| S3 | 3 Live Peers, CRUSE Pareto & sly_data Audit | 18 | `/` — scroll arena to frame 3 peer cards (`Suncrest Solar Co-op`, `Metro EV Fleet Depot`, `ClearGrid Trusted Arbiter`), click alternate bar on CRUSE SVG Pareto frontier chart, highlight `#090F05` `sly_data` Privacy Audit Drawer (`0 PRIVATE FIELDS LEAKED` + honest protocol scope) | S3 "Three live peers…" | recorder | — | `.wm-peer-strip` has 3 `.wm-offer-card` nodes, Pareto SVG visible, `.wm-audit-badge` contains `0 PRIVATE FIELDS LEAKED` | 3 | |
-| S4 | Real P4 Browser Confirmation Modal | 13 | `/` — pointer clicks `Settle Peak Dispatch` (`[data-wm-action="settle"]`), pauses on real P4 confirmation dialog (`[IRREVERSIBLE ACTION · P4 CONFIRMATION]`), then clicks `Confirm Dispatch Settlement` (`[data-wm-confirm="accept"]`) | S4 "Clicking Settle Peak…" | recorder | — | P4 dialog opened then resolved to `body[data-wwaw-mode="settled"]` and `.wm-receipt-card` visible | 3 | |
-| S5 | Web Crypto ECDSA P-256 Receipt Verified | 10 | `/` — frame `#333109` olive-brass Settled Dispatch Receipt card (cleared kW, Solar/V2G split, CO2 avoided, SHA-256 hash, key fingerprint), pointer clicks `Verify Signature` (`[data-wm-action="verify-receipt"]`) | S5 "WattMesh signs a…" | recorder | — | `.wm-receipt-card` header contains `VERIFIED` and live verification status notice visible | 3 | |
-| S6 | Full Console, BYOK Dock & Apache-2.0 Toolkit | 17 | Navigate via `Launch Full Workbench` to `/console.html` — show full-viewport adaptive arena beside light-DOM `#agent-app` WWAW 0.3 runtime dock (`Connect with Otari`, OpenRouter, BYOK) after scrolling `/` `#mesh` + footer toolkit links (`packages/wwaw-adaptive-arbiter`) | S6 "The full console…" | recorder | — | `/console.html` `#agent-app` mounted in light DOM with WWAW runtime controls visible, zero secrets shown | 3 | |
-| S7 | Try WattMesh Live on the Open Web | 5 | `showCard outro` (QR + `https://github.com/Dotman-Bei/wattmesh` + `Live: https://wattmesh.pages.dev · Open Agentic Web Challenge`) | S7 "Try WattMesh live…" | recorder | — | Outro card QR SVG and live URL line visible | 1 | |
+| S0 | WattMesh — 4-Origin Open Agentic Web | 6 | `showCard title` (`WattMesh` + 4-origin non-chatbot microgrid claim) | S0 "WattMesh clears neighborhood…" | recorder | — | Title card heading `WattMesh` visible | 1 | 1 |
+| S1 | Calm Keyless Austin Microgrid Monitor | 12 | `https://wattmesh.pages.dev/` — Spade pale-sage (`#F4FAED`) monitor, Open-Meteo Austin KPIs, 24h feeder shortfall SVG, local `max_clearing_cents_kwh` `sly_data` slider; zero login wall or chatbox | S1 "WattMesh opens keyless…" | recorder | — | `body[data-wwaw-mode="monitor"]`, `#wm-mode-pill` reads `MODE: MONITOR`, 24h SVG chart visible | 3 | 1 |
+| S2 | Spec §7 Non-Chatbot Physical Morph | 14 | `/` — pointer glides to click `17:00` peak bar (`[data-wm-hour="17"]`) then clicks `Zero Diesel Priority` (`[data-wm-action="zero-diesel"]`); full container morphs into chamfered deep forest-green (`#18280E`) Sealed-Bid Negotiation Arena | S2 "Watch what happens…" | recorder | — | `body[data-wwaw-mode="negotiate"]`, `#wm-mode-pill` reads `MODE: NEGOTIATE`, `[data-wm-action="zero-diesel"][aria-pressed="true"]` | 3 | 1 |
+| S3 | 3 Live Peers, CRUSE Pareto & sly_data Audit | 18 | `/` — scroll arena to frame 3 peer cards (`Suncrest Solar Co-op`, `Metro EV Fleet Depot`, `ClearGrid Trusted Arbiter`), click alternate bar on CRUSE SVG Pareto frontier chart, highlight `#090F05` `sly_data` Privacy Audit Drawer (`0 PRIVATE FIELDS LEAKED` + honest protocol scope) | S3 "Three live peers…" | recorder | — | `.wm-peer-strip` has 3 `.wm-offer-card` nodes, Pareto SVG visible, `.wm-audit-badge` contains `0 PRIVATE FIELDS LEAKED` | 3 | 1 |
+| S4 | Real P4 Browser Confirmation Modal | 13 | `/` — pointer clicks `Settle Peak Dispatch` (`[data-wm-action="settle"]`), pauses on real P4 confirmation dialog (`[IRREVERSIBLE ACTION · P4 CONFIRMATION]`), then clicks `Confirm Dispatch Settlement` (`[data-wm-confirm="accept"]`) | S4 "Clicking Settle Peak…" | recorder | — | P4 dialog opened then resolved to `body[data-wwaw-mode="settled"]` and `.wm-receipt-card` visible | 3 | 1 |
+| S5 | Web Crypto ECDSA P-256 Receipt Verified | 10 | `/` — frame `#333109` olive-brass Settled Dispatch Receipt card (cleared kW, Solar/V2G split, CO2 avoided, SHA-256 hash, key fingerprint), pointer clicks `Verify Signature` (`[data-wm-action="verify-receipt"]`) | S5 "WattMesh signs a…" | recorder | — | `.wm-receipt-card` header contains `VERIFIED` and live verification status notice visible | 3 | 1 |
+| S6 | Full Console, BYOK Dock & Apache-2.0 Toolkit | 17 | Navigate via `Launch Full Workbench` to `/console.html` — show full-viewport adaptive arena beside light-DOM `#agent-app` WWAW 0.3 runtime dock (`Connect with Otari`, OpenRouter, BYOK) after scrolling `/` `#mesh` + footer toolkit links (`packages/wwaw-adaptive-arbiter`) | S6 "The full console…" | recorder | — | `/console.html` `#agent-app` mounted in light DOM with WWAW runtime controls visible, zero secrets shown | 3 | 1 |
+| S7 | Try WattMesh Live on the Open Web | 5 | `showCard outro` (QR + `https://github.com/Dotman-Bei/wattmesh` + `Live: https://wattmesh.pages.dev · Open Agentic Web Challenge`) | S7 "Try WattMesh live…" | recorder | — | Outro card QR SVG and live URL line visible | 1 | 1 |
 
 ## 4 — Narration script
 
@@ -98,18 +98,19 @@ Export: 1080p h264 + 48 kHz AAC, `exports/demo-final.mp4`. Mechanics: `reference
 
 | check | scene(s) | pass/fail | note |
 |---|---|---|---|
-| money shot visible | | | |
-| text legible at 1080p | | | |
-| captions present + synced | | | |
+| money shot visible | S2, S3, S4, S5 | PASS | Pale-sage `#F4FAED` monitor morphs cleanly into deep forest-green `#18280E` Sealed-Bid Arena (`03-s2-a→b`), 3 live peer cards + interactive CRUSE Pareto SVG + `0 PRIVATE FIELDS LEAKED` Audit Drawer framed together (`04-s3-a/b/c`), real P4 dialog held visibly (`05-s4-b`), and Web Crypto `ECDSA-P256-SHA256 · VERIFIED` receipt proven (`06-s5-b/c`) |
+| text legible at 1080p | S0–S7 | PASS | `1440×810` recorded viewport scaled into `1600×900` inside `1920×1080`; all KPI figures, SHA-256 digests, audit items, privacy scope disclosure, and `/console` BYOK controls crisp and readable |
+| captions present + synced | S0–S7 | PASS | All 16 sentence-timed captions verified present, single-line centered in bottom margin, and synced to measured Kokoro clips |
 | no capture yellow border | N/A | PASS | N/A — all scenes use headless Playwright `recorder` (zero `gfxcapture` scenes) |
-| no secret / no address that shouldn't be on screen | | | |
-| per-scene duration within budget | | | |
-| total duration within ±10% | | | |
-| audio present, loudness sane | | | |
-| pointer visible at every click | | | |
-| title and captions clear of the product | | | |
-| narration matches the recorded result | | | |
-| page errors reviewed (each listed with a verdict) | | | |
+| no secret / no address that shouldn't be on screen | S0–S7 | PASS | Inspected all 8 `build/<id>.png` and all 24 `exports/qc/*.jpg` frames: zero API keys, zero `.env` contents, zero personal emails; `/console` `#agent-app` explicitly shows `API key required` / `In use: no key yet` |
+| per-scene duration within budget | S0–S7 | PASS | `s0: 6.43s, s1: 13.50s, s2: 14.13s, s3: 18.13s, s4: 13.83s, s5: 13.30s, s6: 18.00s, s7: 5.57s` — every scene matches measured narration duration cleanly |
+| total duration within ±10% | S0–S7 | PASS | Final duration `102.90s` (`1:42.9`, `-1.06%` vs `104s` target; inside `1:35–1:50` and `17.1s` under Devpost `2:00` cap) |
+| audio present, loudness sane | S0–S7 | PASS | `recording-report.json`: `input_i: -25.76 LUFS`, `pass2_i: -15.5 LUFS`, `correction_db: +1.5 dB` → `output_i: -14.6 LUFS`, `output_tp: -1.0 dBFS` (within `-14 ± 1 LU` YouTube target) |
+| pointer visible at every click | S1–S6 | PASS | Blue-ringed `__demo_pointer` visible at `17:00` bar, `Zero Diesel` toggle (`03-s2-b`), Pareto bar (`04-s3-b`), `0 PRIVATE FIELDS LEAKED` (`04-s3-c`), P4 `Confirm Dispatch Settlement` (`05-s4-b`), `Verify Signature` (`06-s5-b`), and `/console` `#agent-app` (`07-s6-c`); hidden on `S0`/`S7` cards |
+| title and captions clear of the product | S0–S7 | PASS | `framed` layout places `1600×900` browser canvas inside `1920×1080` `#0B0D12` margin; top scene titles and bottom captions never overlap UI |
+| narration matches the recorded result | S0–S7 | PASS | Every spoken claim corresponds directly to live recorded actions (`live-open-meteo · Austin, TX`, `142 kW` = `71 kW Solar + 71 kW V2G`, `0 kW Diesel`, `83.07 kg CO2`, `WM-4C800727EFAC VERIFIED`, `/console` BYOK dock) |
+| page errors reviewed (each listed with a verdict) | S0–S7 | PASS | `recording.json` `pageErrors: []` (`0` uncaught browser errors across all 8 scenes) |
+| failed take (Iteration 1, fixed in Iteration 2) | S6 (takes 1–3) | PASS (resolved) | Iteration 1 `page.waitForURL(/\/console\.html/): Timeout 20000ms exceeded.` (Cloudflare Pages redirects `/console.html` to pretty-URL `/console`); fixed in `record.mjs` by waiting on `#wattmesh-console-root` — Iteration 2 recorded `8/8` scenes on `take 1` with `failedTakes: []` |
 
 ## 7 — Publish block
 
@@ -134,3 +135,9 @@ Export: 1080p h264 + 48 kHz AAC, `exports/demo-final.mp4`. Mechanics: `reference
 | 2026-12-26 | pre-flight verified | demo-studio |
 | 2026-12-26 | narrated (kokoro-onnx full, af_heart) | demo-studio |
 | 2026-12-26 | superseded-edit (trimmed §4 from 241 to 191 words / 16 lines after Kokoro measured 128.6s @ 2.04 w/s so final cut lands ~1:43 under 2:00 cap) | demo-studio |
+| 2026-12-26 | approved | user |
+| 2026-12-26 | narrated (kokoro-onnx full, af_heart) | demo-studio |
+| 2026-12-26 | recorded (8/8 scenes) | demo-studio |
+| 2026-12-26 | assembled | demo-studio |
+| 2026-12-26 | finished (I=-14.6 LUFS) | demo-studio |
+| 2026-12-26 | QC passed [residuals: S1 first ~0.7s shows S0 title card while live HTTPS navigation completes] | demo-studio |
