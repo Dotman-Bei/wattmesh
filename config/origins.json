@@ -4,7 +4,7 @@
     "solarCoop": "https://wattmesh-solar.pages.dev",
     "evFleet": "https://wattmesh-evfleet.pages.dev",
     "arbiter": "https://wattmesh-arbiter.pages.dev",
-    "mcp": "https://wattmesh-mcp.workers.dev/mcp"
+    "mcp": "https://wattmesh-mcp.wattmesh.workers.dev/mcp"
   },
   "local": {
     "dispatch": "http://127.0.0.1:4101",
