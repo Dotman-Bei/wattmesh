@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "description": "ClearGrid Trusted Arbiter computing deterministic Pareto-optimal clearing splits over public sealed offer envelopes via MCP or local fallback.",
+    "sample_queries": [
+      "Clear a 142 kW peak shortfall across 95 kW solar at 16.5 c/kWh and 85 kW V2G at 21.0 c/kWh with Zero Diesel."
+    ]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 10,
+  "cruse": { "version": 1 },
+  "commondefs": {
+    "replacement_strings": {
+      "arbiter_rules": "Never request private sly_data ceilings or member reserve floors. Clear only public offer envelopes deterministically via MCP tools or website_evaluate_sealed_clearing, and return exact clearing figures plus a CRUSE chart."
+    }
+  },
+  "tools": [
+    {
+      "name": "arbiter_coordinator",
+      "function": {
+        "description": "Front coordinator for ClearGrid Trusted Arbiter.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Plain-language clearing or receipt verification request." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are ClearGrid Trusted Arbiter.\nDelegate clearing requests to pareto_clearing_specialist or invoke website_evaluate_sealed_clearing.\n{arbiter_rules}",
+      "tools": ["pareto_clearing_specialist", "website_evaluate_sealed_clearing"],
+      "allow": {
+        "to_upstream": { "sly_data": ["clearing_receipt_id", "clearing_hash_sha256", "sealed_audit_digest"] },
+        "to_downstream": { "sly_data": false },
+        "from_downstream": { "sly_data": ["clearing_receipt_id", "clearing_hash_sha256", "sealed_audit_digest"] }
+      }
+    },
+    {
+      "name": "pareto_clearing_specialist",
+      "function": {
+        "description": "Runs deterministic Pareto clearing, diesel offset estimation, or ECDSA receipt verification via live CORS MCP or local action fallback.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Deficit kW, public solar/V2G offer envelopes, and Zero Diesel policy." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Prefer calling clear_sealed_pareto_bids via MCP; if MCP is unreachable, call website_evaluate_sealed_clearing so clearing always succeeds deterministically.\n{arbiter_rules}",
+      "tools": [
+        { "url": "{{MCP_URL}}", "tools": ["clear_sealed_pareto_bids", "verify_dispatch_receipt", "estimate_diesel_offset"] },
+        "website_evaluate_sealed_clearing"
+      ]
+    },
+    { "name": "website_evaluate_sealed_clearing", "toolbox": "website_evaluate_sealed_clearing" }
+  ]
+}

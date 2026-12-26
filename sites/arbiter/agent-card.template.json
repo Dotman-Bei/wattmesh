@@ -1,0 +1,22 @@
+{
+  "name": "ClearGrid Trusted Arbiter",
+  "description": "WWAW MVP 0.3 deterministic sealed-bid Pareto clearing arbiter with live CORS MCP endpoint.",
+  "url": "{{ARBITER_URL}}",
+  "version": "1.0.0",
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "skills": [
+    {
+      "id": "evaluate_sealed_clearing",
+      "name": "Deterministic Pareto Bid Clearing",
+      "description": "Clears public sealed solar and V2G offers across cost, CO2 avoided, and utilization fairness."
+    }
+  ],
+  "agentFacts": {
+    "id": "did:web:wattmesh:cleargrid-arbiter",
+    "handle": "@wattmesh/cleargrid-arbiter",
+    "owner": "WattMesh Open Agentic Web Challenge",
+    "endpoint": "{{ARBITER_URL}}/cleargrid_arbiter",
+    "mcpEndpoint": "{{MCP_URL}}",
+    "capabilities": ["wwaw-mvp-0.3", "mcp-jsonrpc-2.0", "action-bridge-read", "web-crypto-verify"]
+  }
+}

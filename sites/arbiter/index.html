@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClearGrid Trusted Arbiter — WattMesh Peer Origin</title>
+    <link rel="agent-manifest" href="/agent-manifest.json">
+    <link rel="stylesheet" href="./tokens.css">
+  </head>
+  <body data-wattmesh-origin="arbiter">
+    <main id="peer-root">
+      <h1>ClearGrid Trusted Arbiter</h1>
+      <p>Deterministic sealed-bid Pareto clearing arbiter and CORS MCP endpoint for WattMesh.</p>
+      <section id="agent-app" aria-label="ClearGrid Trusted Arbiter Agent">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </section>
+    </main>
+    <script type="module">
+      import { boot } from "./runtime/index.js";
+      const siteBase = new URL("./", import.meta.url).href;
+      await boot("#agent-app", {
+        originUrl: siteBase,
+        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "brand": "ClearGrid Trusted Arbiter",
+  "networks": [
+    {
+      "name": "cleargrid_arbiter",
+      "front_man": "arbiter_coordinator",
+      "hocon": "./cleargrid_arbiter.network.json",
+      "description": "Deterministic multi-objective Pareto clearing arbiter with live CORS MCP server and Web Crypto receipt verification.",
+      "tags": ["agentified-website", "wattmesh", "trusted-arbiter", "mcp"],
+      "sample_queries": [
+        "Clear a 142 kW peak shortfall across 95 kW solar (16.5 c/kWh) and 85 kW V2G (21 c/kWh) with Zero Diesel.",
+        "Estimate avoided diesel CO2 emissions for shaving 142 kW over 2 peak hours."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Deterministic trusted arbiter exposing bridge clearing reads and backed by a CORS-enabled MCP Worker."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cleargrid_arbiter",
+    "front_man": "arbiter_coordinator",
+    "available": true,
+    "endpoint": "{{MCP_URL}}"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cleargrid_arbiter",
+        "front_man": "arbiter_coordinator",
+        "aliases": ["cleargrid_arbiter", "arbiter_coordinator"],
+        "url": "cleargrid_arbiter"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["evaluate_sealed_clearing"]
+  }
+}
