@@ -1,0 +1,16 @@
+{
+  "production": {
+    "dispatch": "https://wattmesh.pages.dev",
+    "solarCoop": "https://wattmesh-solar.pages.dev",
+    "evFleet": "https://wattmesh-evfleet.pages.dev",
+    "arbiter": "https://wattmesh-arbiter.pages.dev",
+    "mcp": "https://wattmesh-mcp.workers.dev/mcp"
+  },
+  "local": {
+    "dispatch": "http://127.0.0.1:4101",
+    "solarCoop": "http://localhost:4102",
+    "evFleet": "http://[::1]:4103",
+    "arbiter": "http://127.0.0.1:4104",
+    "mcp": "http://127.0.0.1:4105/mcp"
+  }
+}
