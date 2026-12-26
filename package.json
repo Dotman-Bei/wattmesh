@@ -1,0 +1,25 @@
+{
+  "name": "wattmesh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "4-origin Open Agentic Web community microgrid and V2G peak-shaving sealed-bid Pareto clearinghouse",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-reporter=tap tests/*.test.mjs",
+    "fetch:runtime": "node scripts/fetch-cognizant-runtime.mjs",
+    "assemble:local": "node scripts/assemble-sites.mjs --mode local",
+    "assemble:prod": "node scripts/assemble-sites.mjs --mode production",
+    "serve:mesh": "node scripts/serve-mesh.mjs",
+    "conformance:local": "node --test --test-reporter=tap tests/mesh-conformance-e2e.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.0.0"
+  }
+}

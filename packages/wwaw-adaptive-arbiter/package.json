@@ -1,0 +1,34 @@
+{
+  "name": "wwaw-adaptive-arbiter",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Zero-dependency browser ES modules for WWAW Spec §7 adaptive UI morphing, sealed-bid Pareto clearing, sly_data boundary auditing, and Web Crypto ECDSA P-256 receipts.",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./morph": "./wwaw-morph.js",
+    "./arbiter": "./wwaw-sealed-arbiter.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "wwaw-morph.js",
+    "wwaw-sealed-arbiter.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "wwaw",
+    "open-agentic-web",
+    "cruse",
+    "pareto",
+    "sly-data",
+    "web-crypto"
+  ],
+  "dependencies": {}
+}
