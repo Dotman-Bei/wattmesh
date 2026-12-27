@@ -12,6 +12,11 @@
 - **Companion Peer 3 (`ClearGrid Trusted Arbiter`):** https://wattmesh-arbiter.pages.dev
 - **Live CORS MCP Endpoint (`/mcp` Worker):** https://wattmesh-mcp.wattmesh.workers.dev/mcp
 - **Public Repository & Reusable OSS Toolkit:** https://github.com/Dotman-Bei/wattmesh ([`packages/wwaw-adaptive-arbiter`](https://github.com/Dotman-Bei/wattmesh/tree/main/packages/wwaw-adaptive-arbiter))
+- **Live Verification:** 4/4 live HTTPS origins PASS `conformance/check_site.mjs --scripted-only` (`28` checks each, `0 fail`, `0 review`) + live Google AI Studio `models/gemini-3.1-flash-lite` `23/23` HTTP `200` 4-origin proof (`3` peers, `3` P5 consent cards, `0` `sly_data` leaks, P4 Decline zero-mutation + P4 Confirm verified ECDSA P-256 receipt `WM-00CDAD6FCE73`).
+
+![Keyless Austin Open-Meteo monitor mode](./docs/gates/screenshots/01-monitor-mode.png)
+![Spec §7 morphed 4-origin Sealed-Bid Arena, CRUSE Pareto chart & sly_data Audit Drawer](./docs/gates/screenshots/02-negotiate-arena.png)
+![Browser-confirmed settlement & verified Web Crypto ECDSA P-256 receipt](./docs/gates/screenshots/03-settled-receipt.png)
 
 ## What it does
 
@@ -51,7 +56,7 @@ Open the printed `dispatch` URL (`http://127.0.0.1:4101/`), click the **`17:00` 
 
 - **Protocol & Browser Runtime:** WWAW MVP Profile 0.3 (`cognizant-ai-labs/agentic-web` patched `skills/agentify-website/runtime/` pinned to commit `2775370b`), CRUSE v1 generative UI, A2A `/.well-known/agent-card.json` + NANDA `agentFacts`.
 - **Core Language & Tooling:** Pure browser ES modules (zero bundler), Node.js `v22.23.4` (`node:test`), local `typescript ^5.7.3` (`tsc --noEmit` with `strict` + `checkJs`), Web Crypto API (`SHA-256` + `ECDSA P-256`).
-- **Live Data & Hosting (\$0):** Open-Meteo Forecast API (`api.open-meteo.com`, zero key, `ACAO: *`) + verified offline fixtures; Cloudflare Pages (4 static origins with `_headers` CORS `*` & strict sandbox worker CSP) + Cloudflare Workers (`wrangler ^4.0.0`, stateless `/mcp` JSON-RPC 2.0 endpoint).
+- **Live Data & Hosting ($0):** Open-Meteo Forecast API (`api.open-meteo.com`, zero key, `ACAO: *`) + verified offline fixtures; Cloudflare Pages (4 static origins with `_headers` CORS `*` & strict sandbox worker CSP) + Cloudflare Workers (`wrangler ^4.0.0`, stateless `/mcp` JSON-RPC 2.0 endpoint).
 - **BYOK Inference:** Mozilla Otari (`https://api.otari.ai/api/v1`, `Connect with Otari` US/EU PKCE, default `alibaba/qwen3.8-flash`), OpenRouter, OpenAI, Anthropic, and Google AI Studio Gemini.
 
 ## Run locally
