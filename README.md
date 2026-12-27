@@ -6,12 +6,12 @@
 ## Demo
 
 - **Demo Video (< 2:00 browser footage):** https://youtu.be/9WWlDtJlJVM
-- **Primary Open Agentic Website (`WattMesh Dispatch`):** `TBD-post-build:dispatch-pages-url`
-- **Companion Peer 1 (`Suncrest Solar Co-op`):** `TBD-post-build:solar-coop-pages-url`
-- **Companion Peer 2 (`Metro EV Fleet Depot`):** `TBD-post-build:ev-fleet-pages-url`
-- **Companion Peer 3 (`ClearGrid Trusted Arbiter`):** `TBD-post-build:arbiter-pages-url`
-- **Live CORS MCP Endpoint (`/mcp` Worker):** `TBD-post-build:mcp-worker-url`
-- **Public Repository & Reusable OSS Toolkit:** `TBD-post-build:public-repo-url` ([`packages/wwaw-adaptive-arbiter`](./packages/wwaw-adaptive-arbiter/README.md))
+- **Primary Open Agentic Website (`WattMesh Dispatch`):** https://wattmesh.pages.dev
+- **Companion Peer 1 (`Suncrest Solar Co-op`):** https://wattmesh-solar.pages.dev
+- **Companion Peer 2 (`Metro EV Fleet Depot`):** https://wattmesh-evfleet.pages.dev
+- **Companion Peer 3 (`ClearGrid Trusted Arbiter`):** https://wattmesh-arbiter.pages.dev
+- **Live CORS MCP Endpoint (`/mcp` Worker):** https://wattmesh-mcp.wattmesh.workers.dev/mcp
+- **Public Repository & Reusable OSS Toolkit:** https://github.com/Dotman-Bei/wattmesh ([`packages/wwaw-adaptive-arbiter`](https://github.com/Dotman-Bei/wattmesh/tree/main/packages/wwaw-adaptive-arbiter))
 
 ## What it does
 
