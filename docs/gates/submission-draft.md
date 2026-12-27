@@ -4,7 +4,7 @@
 - **Portal:** https://cognizant-agenticweb.devpost.com/
 - **Submission Deadline:** Monday, January 11, 2027 @ `8:00 am PT` (`16:00 UTC` / `5:00 pm GMT+1`)
 - **Mandatory Live Uptime Window:** January 11 – January 18, 2027 (`5:00 pm PT` minimum)
-- **Target Prize:** Unified Main Competition — **1st Place Overall** (\$5,000 cash + \$1,500 Mozilla Otari credits + replica F1 helmet + Alonso & Stroll signed Aston Martin F1 cap & team pullover)
+- **Target Prize:** Unified Main Competition — **1st Place Overall** ($5,000 cash + $1,500 Mozilla Otari credits + replica F1 helmet + Alonso & Stroll signed Aston Martin F1 cap & team pullover)
 - **Status:** Finalized during Step 3 Pass 3B (`gate-concierge` closing pass); all post-build live URLs, screenshots, conformance evidence, and Otari disclosures verified and populated.
 
 ---
@@ -15,7 +15,7 @@
 **WattMesh**
 
 ### 2. Tagline (≤ 140 chars)
-4-origin Open Agentic Web microgrid & V2G peak-shaving sealed-bid Pareto clearinghouse with Spec §7 adaptive UI and `wwaw-adaptive-arbiter`.
+4-origin Open Agentic Web microgrid & V2G peak-shaving sealed-bid Pareto clearinghouse with Spec §7 adaptive UI and wwaw-adaptive-arbiter.
 
 ### 3. URL To Your (Public) Open Agentic Web Site *(Primary Field — Discussion `46232`)*
 - **Primary Origin (`WattMesh Dispatch`):** https://wattmesh.pages.dev
@@ -41,8 +41,8 @@
 - **Primary & Companion Origins Report:** 4/4 live HTTPS origins (`https://wattmesh.pages.dev`, `https://wattmesh-solar.pages.dev`, `https://wattmesh-evfleet.pages.dev`, `https://wattmesh-arbiter.pages.dev`) **PASS** Cognizant `conformance/check_site.mjs --scripted-only` (`28` checks each, `0 fail`, `0 review`), plus live CORS `/mcp` Worker (`https://wattmesh-mcp.wattmesh.workers.dev/mcp`) verified HTTP `200` (`ACAO: *`, 3 JSON-RPC tools). Live real-model 4-origin proof passed via Google AI Studio BYOK (`models/gemini-3.1-flash-lite`): `23/23` HTTP `200` browser-direct turns across all 3 peer origins, `3` P5 consent cards approved, `0` `sly_data` leaks, P4 Decline → zero mutation, and P4 Confirm → verified Web Crypto ECDSA P-256 + SHA-256 receipt `WM-00CDAD6FCE73`. *(Note: personal Otari organization balance was `$0.00`, returning HTTP `402` on local real-model preflight; all 4 manifests point natively to `https://api.otari.ai/api/v1` so official Stage 1 executes with Cognizant's funded Otari key.)*
 
 ### 8. Mozilla Otari Usage Disclosure *(Required by Devpost Overview IF Otari Was Used)*
-- **Otari Account / BYOK Status:** Otari OAuth PKCE / BYOK (`https://api.otari.ai/api/v1`) supported natively across all 4 origins; personal Otari balance was \$0.00, so live 4-origin proof was run BYOK with Google AI Studio Gemini (`models/gemini-3.1-flash-lite`) while official Stage 1 runs with Cognizant's funded Otari key.
-- **Constructive Otari Feedback (2 sentences):** Mozilla Otari's OpenAI-compatible router and US/EU OAuth PKCE flow integrated cleanly across all four WWAW origins with zero server-side key handling. Adding a dedicated 'Copy key only' button next to 'Copy command' on the onboarding screen—and a small sandbox/conformance quota before HTTP 402 on a \$0.00 balance—would make end-to-end Stage-1 testing much smoother for hackathon builders.
+- **Otari Account / BYOK Status:** Otari OAuth PKCE / BYOK (`https://api.otari.ai/api/v1`) supported natively across all 4 origins; personal Otari balance was $0.00, so live 4-origin proof was run BYOK with Google AI Studio Gemini (`models/gemini-3.1-flash-lite`) while official Stage 1 runs with Cognizant's funded Otari key.
+- **Constructive Otari Feedback (2 sentences):** Mozilla Otari's OpenAI-compatible router and US/EU OAuth PKCE flow integrated cleanly across all four WWAW origins with zero server-side key handling. Adding a dedicated 'Copy key only' button next to 'Copy command' on the onboarding screen—and a small sandbox/conformance quota before HTTP 402 on a $0.00 balance—would make end-to-end Stage-1 testing much smoother for hackathon builders.
 
 ---
 
